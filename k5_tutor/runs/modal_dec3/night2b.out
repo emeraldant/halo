@@ -1,0 +1,73 @@
+Note that running a local entrypoint in detached mode only keeps the last triggered Modal function alive after the parent process has been killed or disconnected.
+✓ Initialized. View run at 
+https://modal.com/apps/<workspace>/main/ap-qjrS7l9GXZtiOCJ6BNDu42
+✓ Created objects.
+├── ✓ Uploaded 
+│   <checkout>\k5_tutor\modal_halo
+│   .py
+├── ✓ Uploaded <checkout>\k5_tutor
+└── ✓ Created Function run.
+=== base general none 05:39:56
+    },
+    "knowledge": {
+      "n": 40,
+      "passed": 39,
+      "accuracy": 0.975
+    },
+    "tool": {
+      "n": 40,
+      "passed": 40,
+      "accuracy": 1.0
+    }
+  },
+  "n_items": 160,
+  "accuracy": 0.9938,
+  "share_replies_with_reasoning": 1.0,
+  "generated_tokens_per_reply": {
+    "mean": 86.2,
+    "median": 70,
+    "max": 362
+  },
+  "version": "0.1.0",
+  "backend": "hf",
+  "model": "thinkingmachines/Inkling-2-Mini",
+  "adapter": null,
+  "seed": 0,
+  "reasoning_effort": "none",
+  "loop_passes": null,
+  "temperature": 0.0,
+  "max_new_tokens": 2048
+}
+=== base general default 05:46:33
+    },
+    "knowledge": {
+      "n": 40,
+      "passed": 40,
+      "accuracy": 1.0
+    },
+    "tool": {
+      "n": 40,
+      "passed": 40,
+      "accuracy": 1.0
+    }
+  },
+  "n_items": 160,
+  "accuracy": 1.0,
+  "share_replies_with_reasoning": 1.0,
+  "generated_tokens_per_reply": {
+    "mean": 125.2,
+    "median": 94,
+    "max": 799
+  },
+  "version": "0.1.0",
+  "backend": "hf",
+  "model": "thinkingmachines/Inkling-2-Mini",
+  "adapter": null,
+  "seed": 0,
+  "reasoning_effort": null,
+  "loop_passes": null,
+  "temperature": 0.0,
+  "max_new_tokens": 2048
+}
+=== outside benchmarks gates_r64-dec3a system level 1 05:57:17
+Stopping app - user stopped from CLI.

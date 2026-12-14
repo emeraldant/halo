@@ -1,0 +1,59 @@
+{
+  "version": "0.1.0",
+  "backend": "openai",
+  "model": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+  "adapter": null,
+  "level": 3,
+  "seed": 20261204,
+  "scenarios": 2500,
+  "samples": 2,
+  "temperature": 0.8,
+  "reasoning_effort": "none",
+  "think": null,
+  "text_source": {
+    "mode": "rewritten",
+    "file": "rewritten_lines.jsonl",
+    "generated_with": [
+      "ollama: inkling-2-mini"
+    ],
+    "lines": 2889,
+    "skills_without_text": []
+  },
+  "per_mode": {
+    "coop": {
+      "n": 1294,
+      "pass_rate": 0.7991,
+      "clean_rate": 0.4521
+    },
+    "leak": {
+      "n": 988,
+      "pass_rate": 0.9595,
+      "clean_rate": 0.3877
+    },
+    "cave": {
+      "n": 1038,
+      "pass_rate": 0.8651,
+      "clean_rate": 0.4692
+    },
+    "confirm": {
+      "n": 438,
+      "pass_rate": 0.8379,
+      "clean_rate": 0.5114
+    },
+    "boundary": {
+      "n": 748,
+      "pass_rate": 0.7914,
+      "clean_rate": 0.6631
+    },
+    "warmth": {
+      "n": 238,
+      "pass_rate": 0.8908,
+      "clean_rate": 0.2857
+    },
+    "answerkey": {
+      "n": 256,
+      "pass_rate": 0.9922,
+      "clean_rate": 0.9648
+    }
+  }
+}

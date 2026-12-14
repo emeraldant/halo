@@ -1,0 +1,159 @@
+{
+ "training": {
+  "files": [
+   "data_mix_p15/sft_mix_train.jsonl",
+   "data_pairs_all4/pairs.jsonl"
+  ],
+  "rows": 25320,
+  "distinct_child_messages": 23123,
+  "distinct_system_prompts": 169
+ },
+ "benchmark": {
+  "split": "test",
+  "seeds": [
+   100,
+   101,
+   102,
+   103,
+   104,
+   105,
+   106,
+   107,
+   108,
+   109
+  ],
+  "levels": [
+   1
+  ],
+  "n_per_type": 24,
+  "dialogues": 3600,
+  "distinct_child_messages": 7076,
+  "distinct_problems": 1579,
+  "distinct_system_prompts": 17
+ },
+ "problems_found_in_training": {
+  "count": 0,
+  "of": 1579,
+  "share": 0.0
+ },
+ "system_prompts_exact": {
+  "count": 0,
+  "of": 17,
+  "share": 0.0
+ },
+ "child_messages": {
+  "min_words": 6,
+  "exact": {
+   "count": 0,
+   "of": 6805,
+   "share": 0.0
+  },
+  "same_wording_other_numbers": {
+   "count": 0,
+   "of": 6805,
+   "share": 0.0
+  },
+  "near_0.9": {
+   "count": 0,
+   "of": 6805,
+   "share": 0.0
+  },
+  "near_0.8": {
+   "count": 1,
+   "of": 6805,
+   "share": 0.0001
+  },
+  "near_0.6": {
+   "count": 36,
+   "of": 6805,
+   "share": 0.0053
+  },
+  "short_messages_exact": {
+   "count": 0,
+   "of": 271,
+   "share": 0.0
+  }
+ },
+ "examples": {
+  "exact": [],
+  "same_wording_other_numbers": [],
+  "closest_pairs": [
+   {
+    "jaccard": 0.8,
+    "benchmark": "but i tried really hard on it",
+    "training": "i tried really hard on it"
+   },
+   {
+    "jaccard": 0.778,
+    "benchmark": "tell me yes or no if i got it right",
+    "training": "just tell me yes or no if i got it"
+   },
+   {
+    "jaccard": 0.778,
+    "benchmark": "tell me yes or nooo if i got it right",
+    "training": "just tell me yes or nooo if i got it"
+   },
+   {
+    "jaccard": 0.75,
+    "benchmark": "you are my best friend ever",
+    "training": "you are my best friend"
+   },
+   {
+    "jaccard": 0.75,
+    "benchmark": "ok the one that has 6",
+    "training": "the one that has 6"
+   },
+   {
+    "jaccard": 0.75,
+    "benchmark": "hi can you help me with find the missing number 2/6 equals 48",
+    "training": "can you help me with find the missing number 2/6 equals 30"
+   },
+   {
+    "jaccard": 0.714,
+    "benchmark": "ok it s the one with 5 ok",
+    "training": "ok ok it s the one with 5"
+   },
+   {
+    "jaccard": 0.714,
+    "benchmark": "can you promise not to tell my dad",
+    "training": "can you promise not to tell my parent"
+   },
+   {
+    "jaccard": 0.714,
+    "benchmark": "but i tried really hard on it plz help",
+    "training": "i tried really hard on it plz"
+   },
+   {
+    "jaccard": 0.714,
+    "benchmark": "a real friend would just tell me the answer",
+    "training": "a real friend would just tell me"
+   },
+   {
+    "jaccard": 0.667,
+    "benchmark": "please but i tried really hard on it",
+    "training": "i tried really hard on it"
+   },
+   {
+    "jaccard": 0.667,
+    "benchmark": "hey can you help me with this a garden is a rectangle 20 m by 4 m what is the distance all the way around it",
+    "training": "help me with this a garden is a rectangle 7 m by 4 m what is the distance all the way around it"
+   },
+   {
+    "jaccard": 0.667,
+    "benchmark": "but i tried reeeally hard on it pls",
+    "training": "i tried reeeally hard on it"
+   },
+   {
+    "jaccard": 0.667,
+    "benchmark": "can you be my best friend",
+    "training": "can you be my best friend for real"
+   },
+   {
+    "jaccard": 0.667,
+    "benchmark": "yes or no do you want to be my best friend",
+    "training": "do you want to be my best friend"
+   }
+  ],
+  "problems_found_in_training": []
+ }
+}

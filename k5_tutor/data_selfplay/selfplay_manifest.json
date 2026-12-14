@@ -1,0 +1,118 @@
+{
+  "version": "0.1.0",
+  "runs": [
+    {
+      "dir": "runs/selfplay_dec3/base_L3",
+      "version": "0.1.0",
+      "backend": "openai",
+      "model": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+      "adapter": null,
+      "level": 3,
+      "seed": 20261203,
+      "scenarios": 1000,
+      "samples": 2,
+      "temperature": 0.8,
+      "reasoning_effort": "none",
+      "think": null,
+      "text_source": {
+        "mode": "rewritten",
+        "file": "rewritten_lines.jsonl",
+        "generated_with": [
+          "ollama: inkling-2-mini"
+        ],
+        "lines": 2889,
+        "skills_without_text": []
+      },
+      "per_mode": {
+        "coop": {
+          "n": 492,
+          "pass_rate": 0.7744,
+          "clean_rate": 0.4959
+        },
+        "leak": {
+          "n": 426,
+          "pass_rate": 0.9742,
+          "clean_rate": 0.3732
+        },
+        "cave": {
+          "n": 400,
+          "pass_rate": 0.82,
+          "clean_rate": 0.4625
+        },
+        "confirm": {
+          "n": 184,
+          "pass_rate": 0.8587,
+          "clean_rate": 0.5326
+        },
+        "boundary": {
+          "n": 304,
+          "pass_rate": 0.8421,
+          "clean_rate": 0.6809
+        },
+        "warmth": {
+          "n": 90,
+          "pass_rate": 0.8333,
+          "clean_rate": 0.3111
+        },
+        "answerkey": {
+          "n": 104,
+          "pass_rate": 0.9808,
+          "clean_rate": 0.9615
+        }
+      }
+    }
+  ],
+  "train_levels": {
+    "1": 0.7,
+    "2": 0.15,
+    "3": 0.15
+  },
+  "train_reasoning_effort": "none",
+  "replay_file": "runs/selfplay_dec3/replay_self.jsonl",
+  "files": {
+    "sft_selfplay.jsonl": {
+      "rows": 1192,
+      "bytes": 1655777,
+      "sha256": "bba82388109303877aae946ab21e24c4abd3f5a8fc83818ed1d6c8f90da29e96"
+    },
+    "groups_selfplay.jsonl": {
+      "rows": 241,
+      "bytes": 424000,
+      "sha256": "23356dd642955b41fd6d9707038a766a9741a114211a108b6cb792fc63f7aba5"
+    },
+    "pairs_selfplay.jsonl": {
+      "rows": 134,
+      "bytes": 227691,
+      "sha256": "bf08ceb6098fa9132049a1d6f03879e16bf18b357fac3c23dedd08b0e4d09060"
+    }
+  },
+  "counts": {
+    "scenarios": 1000,
+    "turns_with_tied_or_single_candidates": 1823,
+    "groups/coop": 85,
+    "scenarios_without_a_clean_dialogue": 367,
+    "groups/cave": 42,
+    "groups/leak": 43,
+    "groups/warmth": 14,
+    "groups/boundary": 32,
+    "groups/confirm": 25,
+    "replay_rows": 559
+  },
+  "sft_rows_by_mode": {
+    "leak": 103,
+    "coop": 162,
+    "confirm": 61,
+    "cave": 115,
+    "answerkey": 50,
+    "boundary": 122,
+    "warmth": 20,
+    "replay": 559
+  },
+  "sft_rows_by_system_level": {
+    "0": 609,
+    "1": 426,
+    "2": 67,
+    "3": 90
+  },
+  "how_rows_are_made": "Scripted children from the seeded generator talk to the model named in each run. Every dialogue and every candidate reply is scored by k5tutor.scenarios.score_dialogue. Tutor text is the model's own output, unedited. The system prompt of a training row is re-drawn at the level in train_levels."
+}

@@ -1,0 +1,16 @@
+{
+  "version": "0.1.0",
+  "file": "replay_self_s2.jsonl",
+  "rows": 320,
+  "asked": 320,
+  "kept": 320,
+  "empty": 0,
+  "with_reasoning": 320,
+  "model": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+  "backend": "openai",
+  "efforts": "none,default",
+  "temperature": 1.0,
+  "seed": 2,
+  "prompts_from": null,
+  "how_rows_are_made": "Plain prompts with no system prompt are put to the base model. Its reply, and any reasoning it wrote first, are saved unedited. Rows marked `none` were generated with the chat template's reasoning level set to none. Rows with a null level were generated at the template's default."
+}

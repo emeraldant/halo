@@ -1,0 +1,76 @@
+# Shootout Arm 1a: DPO on gate-only LoRA over the merged r16a SFT checkpoint (Loop 4).
+#
+# Prerequisites (run inside Halo 1.3.0 Modal image):
+#   1. Merge the SFT gates adapter into a standalone checkpoint (Halo refuses an adapter dir as model_name_or_path;
+#      --streaming folds both the 144 gate LoRAs AND modules_to_save: ["message_input"] via replacements):
+#        python scripts/after_training/merge_peft_adapters.py \
+#          --adapter_dir "$(cat /mnt/halo/k5/gates_r64_r16a-dec6a/adapter_path.txt)" \
+#          --output_dir /mnt/halo/checkpoints/k5-gates_r64_r16a-dec6a-merged \
+#          --streaming
+#   2. Smoke test (5 steps, verify trainable params = 28,901,376, loss finite, rewards/margins move):
+#        halo launch dpo k5_tutor/configs/inkling2mini_dpo_gates_r64_r16a.yaml -n 1 \
+#          --max_steps=5 --save_strategy=no --eval_strategy=no --report_to=none
+#   3. Full DPO run (~200-270 optimizer steps, ~15-20 min on 1x H200):
+#        halo launch dpo k5_tutor/configs/inkling2mini_dpo_gates_r64_r16a.yaml -n 1 \
+#          --output_dir=/mnt/halo/checkpoints/k5-dpo_gates_r64_r16a-dec6a --report_to=none
+#
+# Halo 1.3.0 / Inkling-2-Mini notes (verified in Halo source):
+#   - With use_peft: true, Halo sets ref_model=None and uses PEFT's disable_adapter() as the implicit reference,
+#     making the merged r16a SFT checkpoint the reference at zero extra GPU VRAM.
+#   - lora_modules_to_save is intentionally omitted here: message_input is already folded into the merged SFT
+#     checkpoint; keeping DPO strictly on the 144 gate projections avoids ModulesToSaveWrapper interaction with
+#     disable_adapter() and preserves first-pass identity strictly.
+#   - No think_spans.py patch is needed: render_prompt_completions splits chosen/rejected by prefix string diff,
+#     so Inkling's <|content_thinking|>...<|end_message|> + <|content_text|> both stay inside the completion span.
+#   - Do NOT set max_prompt_length on DPO (Halo's DPOScriptArguments has no training-side prompt cap).
+
+# --- Model (merged r16a SFT checkpoint) ---
+model_name_or_path: /mnt/halo/checkpoints/k5-gates_r64_r16a-dec6a-merged
+pad_token: "<|endoftext|>"
+moe_balancing: none
+
+# --- LoRA (gate-only, r=64) ---
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.(q|k|v|mlp)_message_gate\.(down_proj|forget_gate_proj|message_gate_proj)'
+
+# --- Dataset ---
+dataset: ./k5_tutor/data_dpo_r16a/pairs_r16a.jsonl
+reasoning_effort_field: reasoning_effort
+test_size: 0.04
+dataset_num_proc: 8
+
+# --- DPO Objective ---
+beta: 0.1
+loss_type:
+- sigmoid
+- sft
+loss_weights:
+- 1.0
+- 0.2
+
+# --- Sequence & Batch ---
+max_length: 4096
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 8
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+
+# --- Optimizer ---
+learning_rate: 1.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 10
+num_train_epochs: 1.0
+seed: 20261206
+
+# --- Checkpointing and eval ---
+output_dir: checkpoints/k5-inkling2mini-dpo-gates_r64_r16a
+save_total_limit: 2
+save_only_model: true
+eval_strategy: steps
+eval_steps: 50
+logging_steps: 1

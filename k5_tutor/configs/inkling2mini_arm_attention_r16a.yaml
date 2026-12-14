@@ -1,0 +1,64 @@
+# Arm A60-r16a: parameter-matched attention LoRA control on data_selfplay_r16a (Loop 4).
+# Exact control against inkling2mini_arm_gates_r64_r16a.yaml:
+#   - Same model, data (data_selfplay_r16a/sft_selfplay.jsonl), seed (20261206), epochs (2.0), LR (1e-4),
+#     packing, max_length (8192), batch/accum, train_on_last_assistant_only, tools_field, reasoning_effort_field.
+#   - Matched trainable parameter budget:
+#       gates_r64_r16a:     28,901,376 (144 gate LoRA projections, r=64) + 110,592 (message_input) = 29,011,968 (29.01M)
+#       attention_r16a:     28,938,240 (attention q/k/v/rpb/o_proj LoRA, r=60; 482,304/rank)       = 28,938,240 (28.94M)
+#     Difference: -0.25% (closest possible integer rank; r=61 gives 29.42M, +1.41%).
+#   - Unlike gate-only LoRA, attention LoRA modifies every forward pass (including pass 1) across all layers.
+#
+# Smoke first:
+#   modal run k5_tutor/modal_halo.py --cmd "THINK_SPANS=1 ARM=attention_r16a TAG=smoke SMOKE=1 bash k5_tutor/scripts/train_arm.sh"
+# Full train:
+#   modal run --detach k5_tutor/modal_halo.py --cmd "THINK_SPANS=1 ARM=attention_r16a TAG=dec6a TRAIN_ONLY=1 bash k5_tutor/scripts/train_arm.sh"
+# Full eval (once trained):
+#   modal run --detach k5_tutor/modal_halo.py --cmd "ARM=attention_r16a-dec6a bash k5_tutor/scripts/eval_round.sh"
+
+# --- Model ---
+model_name_or_path: thinkingmachines/Inkling-2-Mini
+pad_token: "<|endoftext|>"
+moe_balancing: none
+
+# --- LoRA ---
+use_peft: true
+lora_r: 60
+lora_alpha: 120
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear'
+
+# --- Dataset ---
+dataset:
+- ./k5_tutor/data_selfplay_r16a/sft_selfplay.jsonl
+conversation_field: messages
+assistant_message_template: "<|message_model|>"
+reasoning_effort_field: reasoning_effort
+tools_field: tools
+test_size: 0.02
+dataset_num_proc: 8
+
+# --- Sequence ---
+packing: true
+max_length: 8192
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 1  # rounds 13a and 15a were launched with ACCUM=1; the recipe now lives in the file
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+
+# --- Optimizer ---
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 8
+num_train_epochs: 2.0
+seed: 20261206
+
+# --- Checkpointing and eval ---
+output_dir: checkpoints/k5-inkling2mini-arm-attention_r16a
+save_total_limit: 2
+eval_strategy: steps
+eval_steps: 50
+logging_steps: 1
+
+# Train on last assistant turn (reasoning + visible reply via k5_tutor/patches/think_spans.py).
+train_on_last_assistant_only: true

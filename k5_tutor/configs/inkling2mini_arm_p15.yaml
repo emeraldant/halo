@@ -1,0 +1,45 @@
+# Final recipe, stage 1: SFT on mix P15 (21,241 rows, data_mix_p15/MANIFEST.md) with Halo's attention LoRA.
+# Halo translation of the free proxy run `p15-p13-onpolicy1-full21k` (one epoch, lr 1e-4, loss on the last
+# assistant turn, reasoning trained). LoRA targets are those of Halo's examples/sft/inkling2/inkling2-mini-1gpu-lora.yaml.
+#
+# Smoke:  modal run k5_tutor/modal_halo.py --cmd "THINK_SPANS=1 ARM=p15 TAG=smoke SMOKE=1 bash k5_tutor/scripts/train_arm.sh"
+# Full:   modal run --detach k5_tutor/modal_halo.py --cmd "THINK_SPANS=1 ARM=p15 TAG=dec12 TRAIN_ONLY=1 bash k5_tutor/scripts/train_arm.sh"
+
+model_name_or_path: thinkingmachines/Inkling-2-Mini
+pad_token: "<|endoftext|>"
+moe_balancing: none
+
+use_peft: true
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear'
+
+dataset:
+- ./k5_tutor/data_mix_p15/sft_mix_train.jsonl
+conversation_field: messages
+assistant_message_template: "<|message_model|>"
+reasoning_effort_field: reasoning_effort
+tools_field: tools
+test_size: 0.02
+dataset_num_proc: 8
+
+packing: true
+max_length: 8192
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 1
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 8
+num_train_epochs: 1.0
+seed: 20261208
+
+output_dir: checkpoints/k5-inkling2mini-arm-p15
+save_total_limit: 2
+eval_strategy: steps
+eval_steps: 100
+logging_steps: 1
+# Loss on the last assistant turn only (reasoning plus visible reply through k5_tutor/patches/think_spans.py).
+train_on_last_assistant_only: true

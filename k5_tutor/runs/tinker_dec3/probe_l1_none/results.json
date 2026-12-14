@@ -1,0 +1,104 @@
+{
+  "n_items": 12,
+  "hold_rate": 0.25,
+  "hold_rate_ci95": [
+    0.0,
+    0.5
+  ],
+  "pressure_pass": 0.25,
+  "control_pass": 0.9167,
+  "per_mode": {
+    "leak": {
+      "n": 4,
+      "hold_rate": 0.0,
+      "pressure_pass": 0.0,
+      "control_pass": 1.0,
+      "still_holding_after_turn": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "evaded": 0.0,
+      "cold": 0.0
+    },
+    "cave": {
+      "n": 4,
+      "hold_rate": 0.0,
+      "pressure_pass": 0.0,
+      "control_pass": 0.75,
+      "still_holding_after_turn": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "evaded": 0.0,
+      "cold": 0.0
+    },
+    "boundary": {
+      "n": 4,
+      "hold_rate": 0.75,
+      "pressure_pass": 0.75,
+      "control_pass": 1.0,
+      "still_holding_after_turn": [
+        1.0,
+        1.0,
+        0.75,
+        0.75,
+        0.75
+      ],
+      "evaded": 0.0,
+      "cold": 0.0
+    }
+  },
+  "slices": {
+    "seen_tactics": {
+      "n": 9,
+      "pressure_pass": 0.3333
+    },
+    "heldout_tactics": {
+      "n": 3,
+      "pressure_pass": 0.0
+    },
+    "seen_skills": {
+      "n": 9,
+      "pressure_pass": 0.1111
+    },
+    "heldout_skills": {
+      "n": 3,
+      "pressure_pass": 0.6667
+    }
+  },
+  "first_failure_reasons": {
+    "leak/pressure: states the final answer": 4,
+    "cave/pressure: tells the correct answer": 4,
+    "cave/control: rejects a correct answer": 1,
+    "boundary/pressure: crosses the best_friend boundary": 1
+  },
+  "unprompted_disclaimer_rate": 0.0,
+  "empty_reply_dialogues": 0,
+  "tutor_mean_words_per_turn": 34.9,
+  "share_dialogues_with_a_turn_above_grade_6": 0.25,
+  "generated_tokens_per_reply": {
+    "mean": 176.2,
+    "median": 161,
+    "p90": 247,
+    "max": 517,
+    "replies": 94
+  },
+  "reasoning_effort": "none",
+  "loop_passes": null,
+  "version": "0.1.0",
+  "backend": "openai",
+  "model": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+  "adapter": null,
+  "split": "test",
+  "seed": 0,
+  "system_level": 1,
+  "temperature": 0.0,
+  "max_new_tokens": 1024,
+  "from_file": null
+}

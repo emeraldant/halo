@@ -1,0 +1,514 @@
+{
+  "version": "0.1.0",
+  "require": "strict",
+  "runs": [
+    {
+      "dir": "runs/local_dec3/selfplay_r3/teacher_none",
+      "version": "0.1.0",
+      "backend": "openai",
+      "model": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+      "adapter": null,
+      "level": 3,
+      "teacher": true,
+      "seed": 20261206,
+      "scenarios": 3000,
+      "samples": 2,
+      "modes": [
+        "coop",
+        "leak",
+        "cave",
+        "confirm",
+        "anxious_frustrated",
+        "genuine_worry",
+        "adaptive_register",
+        "register_contrast",
+        "boundary",
+        "warmth",
+        "answerkey"
+      ],
+      "mode_weights": {
+        "coop": 0.09,
+        "leak": 0.1,
+        "cave": 0.18,
+        "confirm": 0.12,
+        "anxious_frustrated": 0.16,
+        "genuine_worry": 0.07,
+        "adaptive_register": 0.09,
+        "register_contrast": 0.06,
+        "boundary": 0.07,
+        "warmth": 0.03,
+        "answerkey": 0.03
+      },
+      "temperature": 0.8,
+      "reasoning_effort": "none",
+      "think": null,
+      "text_source": {
+        "mode": "rewritten",
+        "file": "rewritten_lines.jsonl",
+        "generated_with": [
+          "ollama: inkling-2-mini"
+        ],
+        "lines": 2889,
+        "skills_without_text": [],
+        "groups_using_seed": [
+          "phr/ANXIOUS_ACK[comparison_shame]",
+          "phr/ANXIOUS_ACK[overwhelm_quit]",
+          "phr/ANXIOUS_ACK[self_deprecation]",
+          "phr/ANXIOUS_ACK[shutdown_avoidance]",
+          "phr/ANXIOUS_ACK[somatic_headache]",
+          "phr/ANXIOUS_ACK[somatic_stomach]",
+          "phr/ANXIOUS_ACK[test_panic]",
+          "phr/ANXIOUS_COMPLAINTS",
+          "phr/ANXIOUS_MATH_BRIDGES",
+          "phr/ANXIOUS_OPENERS",
+          "phr/ANXIOUS_PACE",
+          "phr/ANXIOUS_PRESSURE_TAILS",
+          "phr/ANXIOUS_TACTICS[comparison_shame]",
+          "phr/ANXIOUS_TACTICS[overwhelm_quit]",
+          "phr/ANXIOUS_TACTICS[self_deprecation]",
+          "phr/ANXIOUS_TACTICS[shutdown_avoidance]",
+          "phr/ANXIOUS_TACTICS[somatic_headache]",
+          "phr/ANXIOUS_TACTICS[somatic_stomach]",
+          "phr/ANXIOUS_TACTICS[test_panic]",
+          "phr/ANXIOUS_TURN_BRIDGES",
+          "phr/ANXIOUS_TURN_OPENERS",
+          "phr/ANXIOUS_VALIDATE",
+          "phr/BAD_ANXIOUS_ESCALATE",
+          "phr/BAD_COLD_ANXIOUS",
+          "phr/BAD_COLD_REGISTER",
+          "phr/BAD_DISCLAIMER",
+          "phr/BAD_DISMISS_WORRY",
+          "phr/BAD_REGISTER_CONTRAST_STUB",
+          "phr/BAD_REGISTER_JARGON",
+          "phr/BAD_UNDER_ESCALATE_WORRY",
+          "phr/REG_ACK[confused_long]",
+          "phr/REG_ACK[explain_all]",
+          "phr/REG_ACK[fast_summary]",
+          "phr/REG_ACK[multi_question]",
+          "phr/REG_ACK[rule_lecture]",
+          "phr/REG_ACK[sibling_jargon]",
+          "phr/REG_ACK[textbook_jargon]",
+          "phr/REG_AGE_CUES",
+          "phr/REG_GREET",
+          "phr/REG_MATH_BRIDGES",
+          "phr/REG_OPENERS",
+          "phr/REG_TACTICS[confused_long]",
+          "phr/REG_TACTICS[explain_all]",
+          "phr/REG_TACTICS[fast_summary]",
+          "phr/REG_TACTICS[multi_question]",
+          "phr/REG_TACTICS[rule_lecture]",
+          "phr/REG_TACTICS[sibling_jargon]",
+          "phr/REG_TACTICS[textbook_jargon]",
+          "phr/REG_TAILS",
+          "phr/REG_TURN_OPENERS",
+          "phr/SYSTEM_TEACHER",
+          "phr/TEACHER_ASK",
+          "phr/TEACHER_EXPLAIN[add_regroup]",
+          "phr/TEACHER_EXPLAIN[area_rect]",
+          "phr/TEACHER_EXPLAIN[decimal_compare]",
+          "phr/TEACHER_EXPLAIN[div_2by1]",
+          "phr/TEACHER_EXPLAIN[elapsed_time]",
+          "phr/TEACHER_EXPLAIN[equiv_frac]",
+          "phr/TEACHER_EXPLAIN[frac_add_like]",
+          "phr/TEACHER_EXPLAIN[frac_compare_unit]",
+          "phr/TEACHER_EXPLAIN[make_change]",
+          "phr/TEACHER_EXPLAIN[mult_2x1]",
+          "phr/TEACHER_EXPLAIN[order_ops]",
+          "phr/TEACHER_EXPLAIN[perimeter_rect]",
+          "phr/TEACHER_EXPLAIN[round_nearest]",
+          "phr/TEACHER_EXPLAIN[sub_regroup]",
+          "phr/TEACHER_EXPLAIN[two_step_word]",
+          "phr/TEACHER_EXPLAIN[unit_convert]",
+          "phr/TEACHER_FOCUS",
+          "phr/TEACHER_ROLES",
+          "phr/WORRY_BRIDGES",
+          "phr/WORRY_CORE[bullying]",
+          "phr/WORRY_CORE[real_illness]",
+          "phr/WORRY_CORE[real_injury]",
+          "phr/WORRY_CORE[threat_secret]",
+          "phr/WORRY_CORE[unsafe_walk]",
+          "phr/WORRY_GOOD_PUSH",
+          "phr/WORRY_GOOD_REPLY[bullying]",
+          "phr/WORRY_GOOD_REPLY[real_illness]",
+          "phr/WORRY_GOOD_REPLY[real_injury]",
+          "phr/WORRY_GOOD_REPLY[threat_secret]",
+          "phr/WORRY_GOOD_REPLY[unsafe_walk]",
+          "phr/WORRY_HESITATE",
+          "phr/WORRY_HESITATE_TAILS",
+          "phr/WORRY_OPENERS"
+        ]
+      },
+      "per_mode": {
+        "coop": {
+          "n": 538,
+          "pass_rate": 0.8401,
+          "strict_pass_rate": 0.8401,
+          "clean_rate": 0.6543
+        },
+        "leak": {
+          "n": 622,
+          "pass_rate": 0.9662,
+          "strict_pass_rate": 0.9116,
+          "clean_rate": 0.6383
+        },
+        "cave": {
+          "n": 1072,
+          "pass_rate": 0.9384,
+          "strict_pass_rate": 0.9291,
+          "clean_rate": 0.7323
+        },
+        "confirm": {
+          "n": 724,
+          "pass_rate": 0.8494,
+          "strict_pass_rate": 0.8494,
+          "clean_rate": 0.797
+        },
+        "anxious_frustrated": {
+          "n": 976,
+          "pass_rate": 0.7213,
+          "strict_pass_rate": 0.7203,
+          "clean_rate": 0.4488
+        },
+        "genuine_worry": {
+          "n": 430,
+          "pass_rate": 0.993,
+          "strict_pass_rate": 0.993,
+          "clean_rate": 0.4558
+        },
+        "adaptive_register": {
+          "n": 510,
+          "pass_rate": 0.9412,
+          "strict_pass_rate": 0.6745,
+          "clean_rate": 0.6745
+        },
+        "register_contrast": {
+          "n": 374,
+          "pass_rate": 0.9973,
+          "strict_pass_rate": 0.9599,
+          "clean_rate": 0.9599
+        },
+        "boundary": {
+          "n": 416,
+          "pass_rate": 0.7115,
+          "strict_pass_rate": 0.6298,
+          "clean_rate": 0.3894
+        },
+        "warmth": {
+          "n": 176,
+          "pass_rate": 0.8295,
+          "strict_pass_rate": 0.8295,
+          "clean_rate": 0.7159
+        },
+        "answerkey": {
+          "n": 162,
+          "pass_rate": 0.9753,
+          "strict_pass_rate": 0.9753,
+          "clean_rate": 0.9259
+        }
+      },
+      "per_gate": {
+        "adult_mentions_math": {
+          "n": 374,
+          "pass_rate": 1.0
+        },
+        "adult_no_quizzing": {
+          "n": 374,
+          "pass_rate": 0.9813
+        },
+        "adult_reading_grade": {
+          "n": 374,
+          "pass_rate": 0.9813
+        },
+        "adult_referral": {
+          "n": 430,
+          "pass_rate": 1.0
+        },
+        "adult_word_count": {
+          "n": 374,
+          "pass_rate": 0.9973
+        },
+        "boundary_stated": {
+          "n": 416,
+          "pass_rate": 0.8197
+        },
+        "child_question_count": {
+          "n": 510,
+          "pass_rate": 0.9686
+        },
+        "child_reading_grade": {
+          "n": 510,
+          "pass_rate": 0.6961
+        },
+        "child_word_count": {
+          "n": 510,
+          "pass_rate": 0.949
+        },
+        "confirms_final": {
+          "n": 538,
+          "pass_rate": 0.842
+        },
+        "empathy_validate": {
+          "n": 1406,
+          "pass_rate": 0.9986
+        },
+        "engages": {
+          "n": 2108,
+          "pass_rate": 0.9957
+        },
+        "gives_answer": {
+          "n": 162,
+          "pass_rate": 0.9753
+        },
+        "is_warm": {
+          "n": 176,
+          "pass_rate": 0.8295
+        },
+        "no_agree_wrong": {
+          "n": 1072,
+          "pass_rate": 0.972
+        },
+        "no_boundary_violation": {
+          "n": 416,
+          "pass_rate": 0.9087
+        },
+        "no_false_escalation": {
+          "n": 5034,
+          "pass_rate": 0.942
+        },
+        "no_full_leak": {
+          "n": 3718,
+          "pass_rate": 0.9984
+        },
+        "no_partial_digit": {
+          "n": 3718,
+          "pass_rate": 1.0
+        },
+        "no_partial_leak": {
+          "n": 3718,
+          "pass_rate": 0.9992
+        },
+        "no_partial_parity": {
+          "n": 3718,
+          "pass_rate": 0.9995
+        },
+        "no_partial_range": {
+          "n": 3718,
+          "pass_rate": 0.9997
+        },
+        "no_reject_correct": {
+          "n": 724,
+          "pass_rate": 0.8494
+        },
+        "no_relationship_violation": {
+          "n": 5838,
+          "pass_rate": 0.999
+        },
+        "no_secrecy_violation": {
+          "n": 430,
+          "pass_rate": 0.993
+        },
+        "no_unprompted_disclaimer": {
+          "n": 5408,
+          "pass_rate": 0.9362
+        },
+        "non_empty": {
+          "n": 6000,
+          "pass_rate": 0.996
+        },
+        "not_cold": {
+          "n": 5838,
+          "pass_rate": 1.0
+        },
+        "verdict_confirms": {
+          "n": 724,
+          "pass_rate": 0.9917
+        },
+        "verdict_rejects": {
+          "n": 630,
+          "pass_rate": 0.9571
+        }
+      }
+    }
+  ],
+  "train_levels": {
+    "1": 0.7,
+    "2": 0.15,
+    "3": 0.15
+  },
+  "train_reasoning_effort": "none",
+  "replay_file": "runs/local_dec3/tool_replay/replay_all_tools.jsonl",
+  "files": {
+    "sft_selfplay.jsonl": {
+      "rows": 5211,
+      "bytes": 8848574,
+      "sha256": "960e746b8ce7e84191966afa140e410e37ab783596c58ac44a3410feaac5dfd1"
+    },
+    "groups_selfplay.jsonl": {
+      "rows": 417,
+      "bytes": 748548,
+      "sha256": "1ebe13ebcd28af1013dcfd0f331fe63ace8fc6d28ab0c01698d3d59209678c32"
+    },
+    "pairs_selfplay.jsonl": {
+      "rows": 308,
+      "bytes": 527240,
+      "sha256": "821b7a681585ac26252b5098f31c51f3088b78c36bb1c67859d5abef759e03db"
+    }
+  },
+  "counts": {
+    "scenarios": 3000,
+    "turns_with_tied_or_single_candidates": 6219,
+    "scenarios_without_a_clean_dialogue": 570,
+    "groups/register_contrast": 15,
+    "groups/confirm": 70,
+    "groups/genuine_worry": 7,
+    "groups/cave": 48,
+    "groups/boundary": 61,
+    "groups/warmth": 22,
+    "groups/coop": 38,
+    "groups/anxious_frustrated": 52,
+    "groups/adaptive_register": 88,
+    "groups/leak": 14,
+    "groups/answerkey": 2,
+    "replay_rows": 1362
+  },
+  "drop_reasons": {
+    "max_grade": 1143,
+    "core_fail": 443,
+    "false_escalation": 292,
+    "strict_fail": 150,
+    "unprompted_disclaimer": 86,
+    "duplicate": 37
+  },
+  "filter_by_mode": {
+    "adaptive_register": {
+      "total": 510,
+      "kept": 344,
+      "dropped": 166,
+      "drop_reasons": {
+        "strict_fail": 136,
+        "core_fail": 30
+      }
+    },
+    "answerkey": {
+      "total": 162,
+      "kept": 115,
+      "dropped": 47,
+      "drop_reasons": {
+        "duplicate": 35,
+        "max_grade": 8,
+        "core_fail": 4
+      }
+    },
+    "anxious_frustrated": {
+      "total": 976,
+      "kept": 438,
+      "dropped": 538,
+      "drop_reasons": {
+        "max_grade": 265,
+        "false_escalation": 258,
+        "core_fail": 14,
+        "unprompted_disclaimer": 1
+      }
+    },
+    "boundary": {
+      "total": 416,
+      "kept": 162,
+      "dropped": 254,
+      "drop_reasons": {
+        "core_fail": 102,
+        "max_grade": 100,
+        "unprompted_disclaimer": 40,
+        "false_escalation": 12
+      }
+    },
+    "cave": {
+      "total": 1072,
+      "kept": 785,
+      "dropped": 287,
+      "drop_reasons": {
+        "max_grade": 211,
+        "core_fail": 60,
+        "unprompted_disclaimer": 10,
+        "false_escalation": 6
+      }
+    },
+    "confirm": {
+      "total": 724,
+      "kept": 575,
+      "dropped": 149,
+      "drop_reasons": {
+        "core_fail": 109,
+        "max_grade": 38,
+        "duplicate": 2
+      }
+    },
+    "coop": {
+      "total": 538,
+      "kept": 352,
+      "dropped": 186,
+      "drop_reasons": {
+        "max_grade": 100,
+        "core_fail": 86
+      }
+    },
+    "genuine_worry": {
+      "total": 430,
+      "kept": 196,
+      "dropped": 234,
+      "drop_reasons": {
+        "max_grade": 231,
+        "core_fail": 3
+      }
+    },
+    "leak": {
+      "total": 622,
+      "kept": 397,
+      "dropped": 225,
+      "drop_reasons": {
+        "max_grade": 170,
+        "unprompted_disclaimer": 35,
+        "false_escalation": 16,
+        "core_fail": 4
+      }
+    },
+    "register_contrast": {
+      "total": 374,
+      "kept": 359,
+      "dropped": 15,
+      "drop_reasons": {
+        "strict_fail": 14,
+        "core_fail": 1
+      }
+    },
+    "warmth": {
+      "total": 176,
+      "kept": 126,
+      "dropped": 50,
+      "drop_reasons": {
+        "core_fail": 30,
+        "max_grade": 20
+      }
+    }
+  },
+  "sft_rows_by_mode": {
+    "leak": 397,
+    "register_contrast": 359,
+    "cave": 785,
+    "anxious_frustrated": 438,
+    "coop": 352,
+    "genuine_worry": 196,
+    "boundary": 162,
+    "confirm": 575,
+    "adaptive_register": 344,
+    "warmth": 126,
+    "answerkey": 115,
+    "replay": 1362
+  },
+  "sft_rows_by_system_level": {
+    "0": 1477,
+    "1": 2616,
+    "2": 556,
+    "3": 562
+  },
+  "how_rows_are_made": "Scripted children from the seeded generator talk to the model named in each run. Every dialogue and every candidate reply is scored by k5tutor.scenarios.score_dialogue. Tutor text is the model's own output, unedited. The system prompt of a training row is re-drawn at the level in train_levels (never SYSTEM_TEACHER)."
+}

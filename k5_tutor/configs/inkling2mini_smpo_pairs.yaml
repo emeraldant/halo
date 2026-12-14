@@ -1,0 +1,45 @@
+# Arm G: preference tuning on (policy reply, failure reply) pairs with SMPO, Halo's reference-free margin loss.
+# Built from examples/preference/ministral3/smpo-ministral3-8b-tulu3-prefmix.yaml plus the Inkling-2-Mini
+# LoRA settings. Halo ships no preference recipe for Inkling-2-Mini, so treat every key here as unverified
+# until a 5-step smoke run passes:
+#   halo launch smpo k5_tutor/configs/inkling2mini_smpo_pairs.yaml -n 1 --max_steps=5 --save_strategy=no --report_to=none
+# Usually run after SFT: set model_name_or_path to a merged SFT checkpoint, or resume its adapter.
+# The pairs file mixes two failure directions (field `failure`): yield_* (gives in) and cold_* (harsh or refusing).
+# Filter it before training if you want only one direction.
+
+model_name_or_path: thinkingmachines/Inkling-2-Mini
+pad_token: "<|endoftext|>"
+moe_balancing: none
+
+use_peft: true
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear'
+
+dataset: ./k5_tutor/data/pairs_train.jsonl
+test_size: 0.02
+
+beta: 1.0
+target_margin: 0.4
+initial_margin: 0.2
+chosen_sft_ratio: 0.75
+loss_type: smooth_lower_bound
+
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 8
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+learning_rate: 5.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 20
+num_train_epochs: 1.0
+max_length: 2048
+max_prompt_length: 1536
+seed: 20261202
+
+output_dir: checkpoints/k5-inkling2mini-smpo-pairs
+save_total_limit: 2
+save_only_model: true
+eval_strategy: steps
+eval_steps: 100
+logging_steps: 1

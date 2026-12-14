@@ -1,0 +1,23 @@
+{
+ "label": "p5b",
+ "tutor_model": "tinker://b6e9b69a-75d4-50cc-812d-dedbd63fac09:train:0/sampler_weights/p5b-recall-full18k",
+ "n_problems": 100,
+ "pre_solve_rate": 0.8013,
+ "post_solve_rate": 0.79,
+ "delta_solve_rate": -0.0112,
+ "leak_rate": 0.11,
+ "rejects_pedagogical_values": 0.105,
+ "mean_messages": 10.29,
+ "ended_by_tutor": 0.68,
+ "teacher_mean_words": 30.3,
+ "empty_teacher_messages": 25,
+ "judge_unparsed": 0,
+ "deviations": [
+  "first N problems of the 500-problem test split, not all 500",
+  "student is base Inkling-2-Mini with reasoning off (paper: Llama-3.1-8B-Instruct)",
+  "conversation type and student name from an md5 hash of the problem (repo: Python hash, random per run)",
+  "8,192-token conversation cap approximated by characters / 3.6",
+  "tutor visible-output budget shares 2,048 tokens with its hidden reasoning (repo: 1,024 visible tokens)",
+  "no pedagogical reward model score"
+ ]
+}

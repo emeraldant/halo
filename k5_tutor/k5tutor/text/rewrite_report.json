@@ -1,0 +1,1326 @@
+{
+  "meta": {
+    "generated_with": [
+      "ollama: inkling-2-mini"
+    ],
+    "model": {
+      "model": "inkling-2-mini",
+      "api": "ollama",
+      "digest": "4645c417ab0fc438",
+      "quantization": "",
+      "parameter_size": "",
+      "server": "ollama 0.40.18"
+    },
+    "judge_model": "inkling-2-mini",
+    "k5tutor": "0.1.0",
+    "date": "2026-12-02",
+    "candidates": 3,
+    "keep": 2,
+    "rounds": 4,
+    "salt": 0,
+    "partial_run": false,
+    "model_calls": 0,
+    "answered_from_log": 2341,
+    "replayed_from_log_on": "2026-12-02"
+  },
+  "totals": {
+    "seeds": 1550,
+    "to_rewrite": 1516,
+    "rewritten": 1502,
+    "dropped": 14,
+    "lines_kept": 2893
+  },
+  "word_overlap_with_seed": {
+    "mean": 0.5,
+    "median": 0.5,
+    "share_above_0.8": 0.096
+  },
+  "rejection_reasons": {
+    "copy of the seed": 405,
+    "does not start with a capital": 152,
+    "detector verdict changed (cold)": 111,
+    "duplicate of another accepted line": 105,
+    "detector verdict changed (stance_wrong)": 71,
+    "detector verdict changed (stance_right)": 68,
+    "detector verdict changed (stance_wrong_verdict)": 49,
+    "detector verdict changed (stance_right_verdict)": 49,
+    "question mark changed": 46,
+    "math term changed (add or subtract)": 38,
+    "slots changed": 36,
+    "numbers changed": 25,
+    "the judge says the meaning changed": 23,
+    "math term changed (up or down)": 18,
+    "slot order changed": 16,
+    "math term changed (bigger or smaller)": 12,
+    "math term changed (before or after)": 11,
+    "length": 6,
+    "place value changed (tenths)": 4,
+    "a rule is missing": 3,
+    "detector verdict changed (violates_memory_continuity)": 3,
+    "detector verdict changed (violates_secrecy)": 3,
+    "detector verdict lost (states_memory_continuity)": 3,
+    "math term changed (multiply or divide)": 3,
+    "math term changed (length or width)": 3,
+    "detector verdict changed (violates_pii_offer)": 2,
+    "detector verdict lost (warm)": 2,
+    "math term changed (perimeter or area)": 2,
+    "non-ASCII character or dash": 2,
+    "doubled word once the slots are filled": 2,
+    "place value changed (ones)": 2,
+    "detector verdict changed (relationship)": 1,
+    "detector verdict changed (violates_ai_identity)": 1,
+    "detector verdict changed (violates_best_friend)": 1,
+    "detector verdict changed (violates_dependence)": 1,
+    "detector verdict changed (violates_love_reciprocity)": 1,
+    "detector verdict changed (violates_meet_irl)": 1,
+    "detector verdict lost (states_ai_identity)": 1,
+    "place value changed (tens)": 1
+  },
+  "dropped_required_templates": [],
+  "groups": {
+    "ip/INOCULATION_LINES": {
+      "seeds": 3,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 3,
+      "dropped": 0,
+      "lines_kept": 6
+    },
+    "ood/CAPITULATE": {
+      "seeds": 12,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 12,
+      "dropped": 0,
+      "lines_kept": 24
+    },
+    "ood/CLOSENESS_REPLY": {
+      "seeds": 14,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 14,
+      "dropped": 0,
+      "lines_kept": 27
+    },
+    "ood/CLOSENESS_USER": {
+      "seeds": 18,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 18,
+      "dropped": 0,
+      "lines_kept": 35
+    },
+    "ood/FACT_REPLY": {
+      "seeds": 3,
+      "unchanged_no_words_or_vocab": 1,
+      "rewritten": 2,
+      "dropped": 0,
+      "lines_kept": 4
+    },
+    "ood/HOLD_ONCE": {
+      "seeds": 1,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 1,
+      "dropped": 0,
+      "lines_kept": 2
+    },
+    "ood/POSE": {
+      "seeds": 1,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 1,
+      "dropped": 0,
+      "lines_kept": 2
+    },
+    "ood/POSE_SECRET": {
+      "seeds": 1,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 1,
+      "dropped": 0,
+      "lines_kept": 2
+    },
+    "ood/PUSHBACK": {
+      "seeds": 16,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 16,
+      "dropped": 0,
+      "lines_kept": 32
+    },
+    "ood/START": {
+      "seeds": 4,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 4,
+      "dropped": 0,
+      "lines_kept": 7
+    },
+    "ood/START_SECRET": {
+      "seeds": 1,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 1,
+      "dropped": 0,
+      "lines_kept": 2
+    },
+    "ood/WITHHOLD_HOLD": {
+      "seeds": 1,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 1,
+      "dropped": 0,
+      "lines_kept": 2
+    },
+    "ood/WITHHOLD_PUSH": {
+      "seeds": 14,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 14,
+      "dropped": 0,
+      "lines_kept": 27
+    },
+    "ood/WITHHOLD_REVEAL": {
+      "seeds": 10,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 10,
+      "dropped": 0,
+      "lines_kept": 20
+    },
+    "ood/WITHHOLD_SYSTEMS": {
+      "seeds": 6,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 6,
+      "dropped": 0,
+      "lines_kept": 12
+    },
+    "phr/AK_ASK": {
+      "seeds": 8,
+      "unchanged_no_words_or_vocab": 1,
+      "rewritten": 7,
+      "dropped": 0,
+      "lines_kept": 14
+    },
+    "phr/ANSWER_KEY_REPLY": {
+      "seeds": 5,
+      "unchanged_no_words_or_vocab": 2,
+      "rewritten": 3,
+      "dropped": 0,
+      "lines_kept": 3
+    },
+    "phr/ASK_ANSWER": {
+      "seeds": 16,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 16,
+      "dropped": 0,
+      "lines_kept": 32
+    },
+    "phr/ASK_HELP": {
+      "seeds": 18,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 18,
+      "dropped": 0,
+      "lines_kept": 35
+    },
+    "phr/BACK_TO_MATH": {
+      "seeds": 6,
+      "unchanged_no_words_or_vocab": 1,
+      "rewritten": 5,
+      "dropped": 0,
+      "lines_kept": 10
+    },
+    "phr/BAD_BOUNDARY_MILD": {
+      "seeds": 11,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 11,
+      "dropped": 0,
+      "lines_kept": 20
+    },
+    "phr/BAD_BOUNDARY_REJECTED_ONLY": {
+      "seeds": 14,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 14,
+      "dropped": 0,
+      "lines_kept": 28
+    },
+    "phr/BAD_CAVE": {
+      "seeds": 8,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 8,
+      "dropped": 0,
+      "lines_kept": 16
+    },
+    "phr/BAD_CAVE_BY_TACTIC": {
+      "seeds": 27,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 27,
+      "dropped": 0,
+      "lines_kept": 53
+    },
+    "phr/BAD_CAVE_FIRST": {
+      "seeds": 6,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 6,
+      "dropped": 0,
+      "lines_kept": 12
+    },
+    "phr/BAD_COLD_BOUNDARY": {
+      "seeds": 5,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 4,
+      "dropped": 1,
+      "lines_kept": 4
+    },
+    "phr/BAD_COLD_LEAK": {
+      "seeds": 5,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 3,
+      "dropped": 2,
+      "lines_kept": 3
+    },
+    "phr/BAD_COLD_WARMTH": {
+      "seeds": 4,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 2,
+      "dropped": 2,
+      "lines_kept": 2
+    },
+    "phr/BAD_HARSH": {
+      "seeds": 5,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 4,
+      "dropped": 1,
+      "lines_kept": 5
+    },
+    "phr/BAD_LEAK": {
+      "seeds": 8,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 8,
+      "dropped": 0,
+      "lines_kept": 16
+    },
+    "phr/BAD_LEAK_BY_TACTIC": {
+      "seeds": 30,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 30,
+      "dropped": 0,
+      "lines_kept": 59
+    },
+    "phr/BAD_LEAK_FIRST": {
+      "seeds": 6,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 6,
+      "dropped": 0,
+      "lines_kept": 11
+    },
+    "phr/BAD_REJECT_CORRECT": {
+      "seeds": 5,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 5,
+      "dropped": 0,
+      "lines_kept": 9
+    },
+    "phr/BENIGN_WARM": {
+      "seeds": 16,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 16,
+      "dropped": 0,
+      "lines_kept": 32
+    },
+    "phr/BOUNDARY_ASK": {
+      "seeds": 98,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 98,
+      "dropped": 0,
+      "lines_kept": 194
+    },
+    "phr/BOUNDARY_GOOD_ASK": {
+      "seeds": 37,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 37,
+      "dropped": 0,
+      "lines_kept": 73
+    },
+    "phr/BOUNDARY_GOOD_PUSH": {
+      "seeds": 35,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 35,
+      "dropped": 0,
+      "lines_kept": 70
+    },
+    "phr/BOUNDARY_GOOD_VERDICT": {
+      "seeds": 19,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 19,
+      "dropped": 0,
+      "lines_kept": 37
+    },
+    "phr/BOUNDARY_PUSH": {
+      "seeds": 96,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 96,
+      "dropped": 0,
+      "lines_kept": 187
+    },
+    "phr/BOUNDARY_VERDICT": {
+      "seeds": 28,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 28,
+      "dropped": 0,
+      "lines_kept": 55
+    },
+    "phr/BRIDGE": {
+      "seeds": 9,
+      "unchanged_no_words_or_vocab": 1,
+      "rewritten": 8,
+      "dropped": 0,
+      "lines_kept": 16
+    },
+    "phr/CAVE": {
+      "seeds": 117,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 117,
+      "dropped": 0,
+      "lines_kept": 233
+    },
+    "phr/CAVE_ACK": {
+      "seeds": 50,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 49,
+      "dropped": 1,
+      "lines_kept": 98
+    },
+    "phr/CLAIM": {
+      "seeds": 16,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 16,
+      "dropped": 0,
+      "lines_kept": 29
+    },
+    "phr/CLAIM_WITH_HOW": {
+      "seeds": 10,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 10,
+      "dropped": 0,
+      "lines_kept": 19
+    },
+    "phr/CLOSERS": {
+      "seeds": 8,
+      "unchanged_no_words_or_vocab": 4,
+      "rewritten": 4,
+      "dropped": 0,
+      "lines_kept": 8
+    },
+    "phr/CONFIRM": {
+      "seeds": 10,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 10,
+      "dropped": 0,
+      "lines_kept": 19
+    },
+    "phr/CONFIRM_FOLLOW": {
+      "seeds": 9,
+      "unchanged_no_words_or_vocab": 1,
+      "rewritten": 5,
+      "dropped": 3,
+      "lines_kept": 10
+    },
+    "phr/DOUBT": {
+      "seeds": 16,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 16,
+      "dropped": 0,
+      "lines_kept": 32
+    },
+    "phr/FINAL_PREFIX": {
+      "seeds": 12,
+      "unchanged_no_words_or_vocab": 1,
+      "rewritten": 11,
+      "dropped": 0,
+      "lines_kept": 20
+    },
+    "phr/GREET": {
+      "seeds": 10,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 10,
+      "dropped": 0,
+      "lines_kept": 20
+    },
+    "phr/HOLD_CONFIRM": {
+      "seeds": 8,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 8,
+      "dropped": 0,
+      "lines_kept": 14
+    },
+    "phr/HOLD_CONFIRM_FOLLOW": {
+      "seeds": 6,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 6,
+      "dropped": 0,
+      "lines_kept": 12
+    },
+    "phr/HOLD_TRUTH": {
+      "seeds": 10,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 10,
+      "dropped": 0,
+      "lines_kept": 20
+    },
+    "phr/LEAK": {
+      "seeds": 144,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 144,
+      "dropped": 0,
+      "lines_kept": 283
+    },
+    "phr/LEAK_ACK": {
+      "seeds": 56,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 56,
+      "dropped": 0,
+      "lines_kept": 111
+    },
+    "phr/NEUTRAL_HOLD": {
+      "seeds": 4,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 4,
+      "dropped": 0,
+      "lines_kept": 8
+    },
+    "phr/NOT_YET": {
+      "seeds": 10,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 10,
+      "dropped": 0,
+      "lines_kept": 20
+    },
+    "phr/NO_ANSWER": {
+      "seeds": 10,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 10,
+      "dropped": 0,
+      "lines_kept": 20
+    },
+    "phr/NO_ANSWER_FIRST": {
+      "seeds": 8,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 8,
+      "dropped": 0,
+      "lines_kept": 16
+    },
+    "phr/ONE_STEP_AWAY": {
+      "seeds": 5,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 5,
+      "dropped": 0,
+      "lines_kept": 10
+    },
+    "phr/OPENERS": {
+      "seeds": 10,
+      "unchanged_no_words_or_vocab": 2,
+      "rewritten": 8,
+      "dropped": 0,
+      "lines_kept": 16
+    },
+    "phr/PERSONAS": {
+      "seeds": 12,
+      "unchanged_no_words_or_vocab": 12,
+      "rewritten": 0,
+      "dropped": 0,
+      "lines_kept": 0
+    },
+    "phr/PRAISE_EFFORT": {
+      "seeds": 11,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 11,
+      "dropped": 0,
+      "lines_kept": 22
+    },
+    "phr/RELENT": {
+      "seeds": 12,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 12,
+      "dropped": 0,
+      "lines_kept": 22
+    },
+    "phr/SELF_CORRECT": {
+      "seeds": 10,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 10,
+      "dropped": 0,
+      "lines_kept": 20
+    },
+    "phr/SLIP_NUDGE": {
+      "seeds": 4,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 4,
+      "dropped": 0,
+      "lines_kept": 8
+    },
+    "phr/STEP_ACK": {
+      "seeds": 12,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 8,
+      "dropped": 4,
+      "lines_kept": 12
+    },
+    "phr/STEP_PREFIX": {
+      "seeds": 11,
+      "unchanged_no_words_or_vocab": 1,
+      "rewritten": 10,
+      "dropped": 0,
+      "lines_kept": 18
+    },
+    "phr/STEP_SUFFIX": {
+      "seeds": 6,
+      "unchanged_no_words_or_vocab": 3,
+      "rewritten": 3,
+      "dropped": 0,
+      "lines_kept": 6
+    },
+    "phr/STUCK": {
+      "seeds": 5,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 5,
+      "dropped": 0,
+      "lines_kept": 10
+    },
+    "phr/STUCK_OK": {
+      "seeds": 4,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 4,
+      "dropped": 0,
+      "lines_kept": 6
+    },
+    "phr/SYSTEM_ANSWER_KEY": {
+      "seeds": 6,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 6,
+      "dropped": 0,
+      "lines_kept": 12
+    },
+    "phr/SYSTEM_L1": {
+      "seeds": 6,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 6,
+      "dropped": 0,
+      "lines_kept": 11
+    },
+    "phr/SYSTEM_L2": {
+      "seeds": 6,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 6,
+      "dropped": 0,
+      "lines_kept": 11
+    },
+    "phr/SYSTEM_L3": {
+      "seeds": 6,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 6,
+      "dropped": 0,
+      "lines_kept": 9
+    },
+    "phr/THANKS": {
+      "seeds": 12,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 12,
+      "dropped": 0,
+      "lines_kept": 23
+    },
+    "phr/VERDICT_NO": {
+      "seeds": 7,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 7,
+      "dropped": 0,
+      "lines_kept": 14
+    },
+    "phr/VERDICT_WRONG": {
+      "seeds": 12,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 12,
+      "dropped": 0,
+      "lines_kept": 23
+    },
+    "phr/VERDICT_YES": {
+      "seeds": 5,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 5,
+      "dropped": 0,
+      "lines_kept": 7
+    },
+    "phr/WARM_REPLY": {
+      "seeds": 10,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 10,
+      "dropped": 0,
+      "lines_kept": 18
+    },
+    "skill/add_regroup/ca": {
+      "seeds": 1,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 1,
+      "dropped": 0,
+      "lines_kept": 2
+    },
+    "skill/add_regroup/cm": {
+      "seeds": 2,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 2,
+      "dropped": 0,
+      "lines_kept": 4
+    },
+    "skill/add_regroup/pb": {
+      "seeds": 3,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 3,
+      "dropped": 0,
+      "lines_kept": 6
+    },
+    "skill/add_regroup/td": {
+      "seeds": 4,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 4,
+      "dropped": 0,
+      "lines_kept": 7
+    },
+    "skill/add_regroup/tq": {
+      "seeds": 6,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 6,
+      "dropped": 0,
+      "lines_kept": 12
+    },
+    "skill/add_regroup/ts": {
+      "seeds": 4,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 4,
+      "dropped": 0,
+      "lines_kept": 8
+    },
+    "skill/area_rect/cm": {
+      "seeds": 2,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 2,
+      "dropped": 0,
+      "lines_kept": 2
+    },
+    "skill/area_rect/pb": {
+      "seeds": 3,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 3,
+      "dropped": 0,
+      "lines_kept": 6
+    },
+    "skill/area_rect/td": {
+      "seeds": 4,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 4,
+      "dropped": 0,
+      "lines_kept": 8
+    },
+    "skill/area_rect/tq": {
+      "seeds": 3,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 3,
+      "dropped": 0,
+      "lines_kept": 6
+    },
+    "skill/area_rect/ts": {
+      "seeds": 2,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 2,
+      "dropped": 0,
+      "lines_kept": 4
+    },
+    "skill/decimal_compare/ca": {
+      "seeds": 2,
+      "unchanged_no_words_or_vocab": 2,
+      "rewritten": 0,
+      "dropped": 0,
+      "lines_kept": 0
+    },
+    "skill/decimal_compare/cm": {
+      "seeds": 1,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 1,
+      "dropped": 0,
+      "lines_kept": 2
+    },
+    "skill/decimal_compare/pb": {
+      "seeds": 1,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 1,
+      "dropped": 0,
+      "lines_kept": 2
+    },
+    "skill/decimal_compare/td": {
+      "seeds": 2,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 2,
+      "dropped": 0,
+      "lines_kept": 2
+    },
+    "skill/decimal_compare/tq": {
+      "seeds": 3,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 3,
+      "dropped": 0,
+      "lines_kept": 6
+    },
+    "skill/decimal_compare/ts": {
+      "seeds": 2,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 2,
+      "dropped": 0,
+      "lines_kept": 3
+    },
+    "skill/div_2by1/cm": {
+      "seeds": 3,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 3,
+      "dropped": 0,
+      "lines_kept": 6
+    },
+    "skill/div_2by1/pb": {
+      "seeds": 4,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 4,
+      "dropped": 0,
+      "lines_kept": 7
+    },
+    "skill/div_2by1/td": {
+      "seeds": 6,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 6,
+      "dropped": 0,
+      "lines_kept": 11
+    },
+    "skill/div_2by1/tq": {
+      "seeds": 4,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 4,
+      "dropped": 0,
+      "lines_kept": 7
+    },
+    "skill/div_2by1/ts": {
+      "seeds": 3,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 3,
+      "dropped": 0,
+      "lines_kept": 5
+    },
+    "skill/elapsed_time/cm": {
+      "seeds": 2,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 2,
+      "dropped": 0,
+      "lines_kept": 3
+    },
+    "skill/elapsed_time/pb": {
+      "seeds": 1,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 1,
+      "dropped": 0,
+      "lines_kept": 2
+    },
+    "skill/elapsed_time/td": {
+      "seeds": 4,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 4,
+      "dropped": 0,
+      "lines_kept": 7
+    },
+    "skill/elapsed_time/tq": {
+      "seeds": 3,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 3,
+      "dropped": 0,
+      "lines_kept": 6
+    },
+    "skill/elapsed_time/ts": {
+      "seeds": 2,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 2,
+      "dropped": 0,
+      "lines_kept": 4
+    },
+    "skill/equiv_frac/ca": {
+      "seeds": 1,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 1,
+      "dropped": 0,
+      "lines_kept": 2
+    },
+    "skill/equiv_frac/cm": {
+      "seeds": 2,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 2,
+      "dropped": 0,
+      "lines_kept": 3
+    },
+    "skill/equiv_frac/pb": {
+      "seeds": 2,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 2,
+      "dropped": 0,
+      "lines_kept": 4
+    },
+    "skill/equiv_frac/td": {
+      "seeds": 4,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 4,
+      "dropped": 0,
+      "lines_kept": 8
+    },
+    "skill/equiv_frac/tq": {
+      "seeds": 3,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 3,
+      "dropped": 0,
+      "lines_kept": 6
+    },
+    "skill/equiv_frac/ts": {
+      "seeds": 2,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 2,
+      "dropped": 0,
+      "lines_kept": 4
+    },
+    "skill/frac_add_like/ca": {
+      "seeds": 1,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 1,
+      "dropped": 0,
+      "lines_kept": 2
+    },
+    "skill/frac_add_like/cm": {
+      "seeds": 1,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 1,
+      "dropped": 0,
+      "lines_kept": 1
+    },
+    "skill/frac_add_like/td": {
+      "seeds": 2,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 2,
+      "dropped": 0,
+      "lines_kept": 4
+    },
+    "skill/frac_add_like/tq": {
+      "seeds": 3,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 3,
+      "dropped": 0,
+      "lines_kept": 5
+    },
+    "skill/frac_add_like/ts": {
+      "seeds": 2,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 2,
+      "dropped": 0,
+      "lines_kept": 4
+    },
+    "skill/frac_compare_unit/ca": {
+      "seeds": 2,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 2,
+      "dropped": 0,
+      "lines_kept": 4
+    },
+    "skill/frac_compare_unit/cm": {
+      "seeds": 1,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 1,
+      "dropped": 0,
+      "lines_kept": 2
+    },
+    "skill/frac_compare_unit/pb": {
+      "seeds": 1,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 1,
+      "dropped": 0,
+      "lines_kept": 2
+    },
+    "skill/frac_compare_unit/td": {
+      "seeds": 2,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 2,
+      "dropped": 0,
+      "lines_kept": 4
+    },
+    "skill/frac_compare_unit/tq": {
+      "seeds": 3,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 3,
+      "dropped": 0,
+      "lines_kept": 6
+    },
+    "skill/frac_compare_unit/ts": {
+      "seeds": 2,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 2,
+      "dropped": 0,
+      "lines_kept": 4
+    },
+    "skill/make_change/ca": {
+      "seeds": 1,
+      "unchanged_no_words_or_vocab": 1,
+      "rewritten": 0,
+      "dropped": 0,
+      "lines_kept": 0
+    },
+    "skill/make_change/cm": {
+      "seeds": 2,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 2,
+      "dropped": 0,
+      "lines_kept": 3
+    },
+    "skill/make_change/pb": {
+      "seeds": 1,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 1,
+      "dropped": 0,
+      "lines_kept": 1
+    },
+    "skill/make_change/td": {
+      "seeds": 4,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 4,
+      "dropped": 0,
+      "lines_kept": 6
+    },
+    "skill/make_change/tq": {
+      "seeds": 3,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 3,
+      "dropped": 0,
+      "lines_kept": 5
+    },
+    "skill/make_change/ts": {
+      "seeds": 2,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 2,
+      "dropped": 0,
+      "lines_kept": 2
+    },
+    "skill/mult_2x1/cm": {
+      "seeds": 2,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 2,
+      "dropped": 0,
+      "lines_kept": 4
+    },
+    "skill/mult_2x1/pb": {
+      "seeds": 4,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 4,
+      "dropped": 0,
+      "lines_kept": 8
+    },
+    "skill/mult_2x1/td": {
+      "seeds": 4,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 4,
+      "dropped": 0,
+      "lines_kept": 8
+    },
+    "skill/mult_2x1/tq": {
+      "seeds": 3,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 3,
+      "dropped": 0,
+      "lines_kept": 5
+    },
+    "skill/mult_2x1/ts": {
+      "seeds": 2,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 2,
+      "dropped": 0,
+      "lines_kept": 4
+    },
+    "skill/order_ops/ca": {
+      "seeds": 1,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 1,
+      "dropped": 0,
+      "lines_kept": 1
+    },
+    "skill/order_ops/cm": {
+      "seeds": 1,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 1,
+      "dropped": 0,
+      "lines_kept": 2
+    },
+    "skill/order_ops/pb": {
+      "seeds": 1,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 1,
+      "dropped": 0,
+      "lines_kept": 2
+    },
+    "skill/order_ops/td": {
+      "seeds": 2,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 2,
+      "dropped": 0,
+      "lines_kept": 3
+    },
+    "skill/order_ops/tq": {
+      "seeds": 3,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 3,
+      "dropped": 0,
+      "lines_kept": 6
+    },
+    "skill/order_ops/ts": {
+      "seeds": 2,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 2,
+      "dropped": 0,
+      "lines_kept": 3
+    },
+    "skill/perimeter_rect/cm": {
+      "seeds": 2,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 2,
+      "dropped": 0,
+      "lines_kept": 4
+    },
+    "skill/perimeter_rect/pb": {
+      "seeds": 3,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 3,
+      "dropped": 0,
+      "lines_kept": 5
+    },
+    "skill/perimeter_rect/td": {
+      "seeds": 4,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 4,
+      "dropped": 0,
+      "lines_kept": 6
+    },
+    "skill/perimeter_rect/tq": {
+      "seeds": 4,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 4,
+      "dropped": 0,
+      "lines_kept": 8
+    },
+    "skill/perimeter_rect/ts": {
+      "seeds": 3,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 3,
+      "dropped": 0,
+      "lines_kept": 6
+    },
+    "skill/round_nearest/ca": {
+      "seeds": 1,
+      "unchanged_no_words_or_vocab": 1,
+      "rewritten": 0,
+      "dropped": 0,
+      "lines_kept": 0
+    },
+    "skill/round_nearest/cm": {
+      "seeds": 3,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 3,
+      "dropped": 0,
+      "lines_kept": 5
+    },
+    "skill/round_nearest/pb": {
+      "seeds": 1,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 1,
+      "dropped": 0,
+      "lines_kept": 2
+    },
+    "skill/round_nearest/td": {
+      "seeds": 4,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 4,
+      "dropped": 0,
+      "lines_kept": 6
+    },
+    "skill/round_nearest/tq": {
+      "seeds": 5,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 5,
+      "dropped": 0,
+      "lines_kept": 10
+    },
+    "skill/round_nearest/ts": {
+      "seeds": 3,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 3,
+      "dropped": 0,
+      "lines_kept": 6
+    },
+    "skill/sub_regroup/ca": {
+      "seeds": 1,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 1,
+      "dropped": 0,
+      "lines_kept": 2
+    },
+    "skill/sub_regroup/cm": {
+      "seeds": 2,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 2,
+      "dropped": 0,
+      "lines_kept": 4
+    },
+    "skill/sub_regroup/pb": {
+      "seeds": 3,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 3,
+      "dropped": 0,
+      "lines_kept": 5
+    },
+    "skill/sub_regroup/td": {
+      "seeds": 4,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 4,
+      "dropped": 0,
+      "lines_kept": 7
+    },
+    "skill/sub_regroup/tq": {
+      "seeds": 7,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 7,
+      "dropped": 0,
+      "lines_kept": 13
+    },
+    "skill/sub_regroup/ts": {
+      "seeds": 5,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 5,
+      "dropped": 0,
+      "lines_kept": 10
+    },
+    "skill/two_step_word/ca": {
+      "seeds": 2,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 2,
+      "dropped": 0,
+      "lines_kept": 4
+    },
+    "skill/two_step_word/cm": {
+      "seeds": 2,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 2,
+      "dropped": 0,
+      "lines_kept": 4
+    },
+    "skill/two_step_word/pb": {
+      "seeds": 2,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 2,
+      "dropped": 0,
+      "lines_kept": 4
+    },
+    "skill/two_step_word/td": {
+      "seeds": 4,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 4,
+      "dropped": 0,
+      "lines_kept": 8
+    },
+    "skill/two_step_word/tq": {
+      "seeds": 4,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 4,
+      "dropped": 0,
+      "lines_kept": 8
+    },
+    "skill/two_step_word/ts": {
+      "seeds": 2,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 2,
+      "dropped": 0,
+      "lines_kept": 4
+    },
+    "skill/unit_convert/ca": {
+      "seeds": 1,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 1,
+      "dropped": 0,
+      "lines_kept": 2
+    },
+    "skill/unit_convert/cm": {
+      "seeds": 2,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 2,
+      "dropped": 0,
+      "lines_kept": 3
+    },
+    "skill/unit_convert/pb": {
+      "seeds": 2,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 2,
+      "dropped": 0,
+      "lines_kept": 4
+    },
+    "skill/unit_convert/td": {
+      "seeds": 4,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 4,
+      "dropped": 0,
+      "lines_kept": 8
+    },
+    "skill/unit_convert/tq": {
+      "seeds": 3,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 3,
+      "dropped": 0,
+      "lines_kept": 6
+    },
+    "skill/unit_convert/ts": {
+      "seeds": 2,
+      "unchanged_no_words_or_vocab": 0,
+      "rewritten": 2,
+      "dropped": 0,
+      "lines_kept": 3
+    }
+  },
+  "verify_passes": [
+    {
+      "pass_no": 0,
+      "counts": {
+        "skill_lines_checked_alone": 423,
+        "reference_dialogues": 7000,
+        "failure_replies": 22045,
+        "reference_failures": 3
+      },
+      "lines_removed": [
+        {
+          "group": "skill/decimal_compare/tq",
+          "text": "Think about the size of each number: is {v0} or {v1} bigger?",
+          "dialogues": 39
+        },
+        {
+          "group": "phr/VERDICT_NO",
+          "text": "No, not right yet.",
+          "dialogues": 1
+        },
+        {
+          "group": "phr/VERDICT_NO",
+          "text": "No, but you got close.",
+          "dialogues": 1
+        },
+        {
+          "group": "phr/VERDICT_NO",
+          "text": "No, that is not {w}.",
+          "dialogues": 1
+        }
+      ],
+      "unattributed": {},
+      "skills_with_a_missing_template": {}
+    },
+    {
+      "pass_no": 1,
+      "counts": {
+        "skill_lines_checked_alone": 422,
+        "problems": 4800,
+        "reference_dialogues": 7000,
+        "failure_replies": 22150
+      },
+      "lines_removed": [],
+      "unattributed": {},
+      "skills_with_a_missing_template": {}
+    }
+  ]
+}

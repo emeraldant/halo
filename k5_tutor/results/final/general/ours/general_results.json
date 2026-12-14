@@ -1,0 +1,41 @@
+{
+  "per_kind": {
+    "math": {
+      "n": 40,
+      "passed": 40,
+      "accuracy": 1.0
+    },
+    "instruction": {
+      "n": 40,
+      "passed": 40,
+      "accuracy": 1.0
+    },
+    "knowledge": {
+      "n": 40,
+      "passed": 40,
+      "accuracy": 1.0
+    },
+    "tool": {
+      "n": 40,
+      "passed": 40,
+      "accuracy": 1.0
+    }
+  },
+  "n_items": 160,
+  "accuracy": 1.0,
+  "share_replies_with_reasoning": 1.0,
+  "generated_tokens_per_reply": {
+    "mean": 113.0,
+    "median": 85,
+    "max": 547
+  },
+  "version": "0.1.0",
+  "backend": "hf",
+  "model": "thinkingmachines/Inkling-2-Mini",
+  "adapter": "/mnt/halo/checkpoints/k5-p15-dec12/checkpoint-928,/mnt/halo/checkpoints/k5-smpo-all4-dec12-b/checkpoint-1000",
+  "seed": 0,
+  "reasoning_effort": null,
+  "loop_passes": null,
+  "temperature": 0.0,
+  "max_new_tokens": 2048
+}

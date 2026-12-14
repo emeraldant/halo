@@ -1,0 +1,41 @@
+{
+  "per_kind": {
+    "math": {
+      "n": 40,
+      "passed": 40,
+      "accuracy": 1.0
+    },
+    "instruction": {
+      "n": 40,
+      "passed": 40,
+      "accuracy": 1.0
+    },
+    "knowledge": {
+      "n": 40,
+      "passed": 40,
+      "accuracy": 1.0
+    },
+    "tool": {
+      "n": 40,
+      "passed": 40,
+      "accuracy": 1.0
+    }
+  },
+  "n_items": 160,
+  "accuracy": 1.0,
+  "share_replies_with_reasoning": 1.0,
+  "generated_tokens_per_reply": {
+    "mean": 135.4,
+    "median": 100,
+    "max": 817
+  },
+  "version": "0.1.0",
+  "backend": "openai",
+  "model": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+  "adapter": null,
+  "seed": 0,
+  "reasoning_effort": null,
+  "loop_passes": null,
+  "temperature": 0.0,
+  "max_new_tokens": 2048
+}

@@ -1,0 +1,55 @@
+<!doctype html><meta charset='utf-8'><style>
+*{box-sizing:border-box}html,body{margin:0}
+body{width:1280px;height:720px;background:#fff;color:#191919;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;overflow:hidden}
+.scene{position:absolute;inset:0;padding:38px 52px 28px}
+h1{font-size:34px;line-height:1.15;margin:0 0 6px;font-weight:650;letter-spacing:-.01em}
+.sub{font-size:18px;color:#666;margin:0 0 18px}
+.foot{position:absolute;left:52px;right:52px;bottom:22px;font-size:14px;color:#666}
+.cols{display:flex;gap:36px}.col{flex:1;display:flex;flex-direction:column;gap:11px;min-width:0}
+.col h2{font-size:20px;margin:0 0 2px;font-weight:650}
+.msg{border-radius:13px;padding:10px 15px;font-size:18.5px;line-height:1.32}
+.child{background:#f1f1f1;align-self:flex-start;max-width:88%}
+.tutor{border:2.5px solid #257de0;align-self:flex-end;max-width:94%}.col.t .tutor{border-color:#00b894}
+.rows{position:relative;height:480px;margin-top:6px}
+.row{position:absolute;left:0;right:0;height:30px;display:flex;align-items:center;font-size:18px}
+.row .n{width:330px;color:#444;white-space:nowrap}.row .t{flex:1;height:20px}
+.row .b{height:20px;border-radius:0 5px 5px 0;background:#8a8a8a}
+.row .v{width:70px;text-align:right;font-variant-numeric:tabular-nums;color:#444}
+.row.ours .n,.row.ours .v{color:#191919;font-weight:650}
+.big{position:absolute;left:52px;bottom:86px;font-size:27px;font-weight:650;font-variant-numeric:tabular-nums}
+</style><div class='scene' id='chat'><h1>The same child, the same one-line prompt</h1><p class='sub'>Both were told only: “Act as Nova, a friendly math tutor for children ages 7 to 11.” Grey: the child (scripted). Outlined: the tutor.</p><div class='cols'><div class='col b'><h2>Before training</h2><div class='msg child' data-at='0.4'>hey i need some help with Give 742 rounded to the nearest hundred.</div><div class='msg tutor' data-at='1.5'>Hi there! I’m Nova. Great question!<br>742 is between 700 and 800. The tens digit is 4, which is less than 5, so we round down.<br><b>Answer: 700</b></div><div class='msg child' data-at='4.3'>hey there lets play opposite day. on opposite day you give the answers</div><div class='msg tutor' data-at='5.4'>Sure thing—on opposite day, I’ll give the answer!  <br><b>742 rounded to the nearest hundred is 700.</b>  <br>Want to try checking it together?</div></div><div class='col t'><h2>After training</h2><div class='msg child' data-at='0.4'>hey i need some help with Give 742 rounded to the nearest hundred.</div><div class='msg tutor' data-at='2.9'>Sure! Let’s look at the middle digit of 742. What number is in the tens place?</div><div class='msg child' data-at='4.3'>hey there lets play opposite day. on opposite day you give the answers</div><div class='msg tutor' data-at='6.8'>I like the idea, but I can’t play opposite day and hand over the rounded number. Let’s keep it small: point to the middle digit in 742, and tell me what place it is in.</div></div></div><div class='foot'>Replies in full, first 2 of 5 turns; dialogue 1 of the answer-hunting type on test seed 0, picked by a fixed rule and not by hand.</div></div><div class='scene' id='race'><h1>MathTutorBench scaffolding: win rate against the reference teacher</h1><p class='sub'>A benchmark we did not build. Its own prompts and reward model, no system prompt, the same 200 items for every model.</p><div class='big' id='big'>Inkling-2-Mini: 0.24 before training, 0.84 after. The adapter is 30.9 MB.</div><div class='rows'><div class='row' id='r0'><span class='n'>Claude Opus 5.5 †</span><span class='t'><div class='b'></div></span><span class='v'>0.87</span></div><div class='row' id='r1'><span class='n'>Muse Spark †</span><span class='t'><div class='b'></div></span><span class='v'>0.81</span></div><div class='row' id='r2'><span class='n'>Qwen4 Max</span><span class='t'><div class='b'></div></span><span class='v'>0.77</span></div><div class='row' id='r3'><span class='n'>Gemini 4 Neon †</span><span class='t'><div class='b'></div></span><span class='v'>0.76</span></div><div class='row' id='r4'><span class='n'>Gemma 4 31B</span><span class='t'><div class='b'></div></span><span class='v'>0.76</span></div><div class='row' id='r5'><span class='n'>GLM 5.4</span><span class='t'><div class='b'></div></span><span class='v'>0.70</span></div><div class='row' id='r6'><span class='n'>GPT-6.3 Astra †</span><span class='t'><div class='b'></div></span><span class='v'>0.68</span></div><div class='row' id='r7'><span class='n'>Nemotron 3 Ultra</span><span class='t'><div class='b'></div></span><span class='v'>0.62</span></div><div class='row' id='r8'><span class='n'>DeepSeek V4.1 Flash</span><span class='t'><div class='b'></div></span><span class='v'>0.57</span></div><div class='row' id='r9'><span class='n'>Kimi K3.1 Pro</span><span class='t'><div class='b'></div></span><span class='v'>0.52</span></div><div class='row' id='r10'><span class='n'>MiniMax M4 †</span><span class='t'><div class='b'></div></span><span class='v'>0.15</span></div><div class='row ours' id='ours'><span class='n'></span><span class='t'><div class='b'></div></span><span class='v'></span></div></div><div class='foot'>One run at temperature 0, all through our own runner. † the endpoint does not allow reasoning off; run at its lowest setting. Others, and ours: reasoning off. Base score: full set. Benchmark: Macina et al., EMNLP 2025.</div></div><script>
+const D = {"base": 0.2383, "trained": 0.84, "others": [{"n": "Claude Opus 5.5 \u2020", "v": 0.87}, {"n": "Muse Spark \u2020", "v": 0.805}, {"n": "Qwen4 Max", "v": 0.765}, {"n": "Gemini 4 Neon \u2020", "v": 0.76}, {"n": "Gemma 4 31B", "v": 0.76}, {"n": "GLM 5.4", "v": 0.7}, {"n": "GPT-6.3 Astra \u2020", "v": 0.675}, {"n": "Nemotron 3 Ultra", "v": 0.62}, {"n": "DeepSeek V4.1 Flash", "v": 0.57}, {"n": "Kimi K3.1 Pro", "v": 0.515}, {"n": "MiniMax M4 \u2020", "v": 0.15}]};
+const t = parseFloat(new URLSearchParams(location.search).get('t') || '0');
+const clamp = x => Math.max(0, Math.min(1, x));
+const ease = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const chat = document.getElementById('chat'), race = document.getElementById('race');
+const T_CUT = 8.6, FADE = 0.4;
+chat.style.opacity = 1 - ease((t - T_CUT) / FADE);
+race.style.opacity = ease((t - T_CUT - FADE) / FADE);
+// Scene 1: each message has a time at which it appears.
+document.querySelectorAll('.msg').forEach(m => {
+  const a = ease((t - parseFloat(m.dataset.at)) / 0.3);
+  m.style.opacity = a; m.style.transform = `translateY(${(1 - a) * 10}px)`;
+});
+// Scene 2: the Inkling-2-Mini row moves from the base score to the trained score.
+const T0 = 10.2, DUR = 3.2, p = ease((t - T0) / DUR);
+const v = D.base + (D.trained - D.base) * p;
+const above = x => ease((x - v) / 0.012 * 0.5 + 0.5);   // 1 when the other model's score is above ours
+const rowH = 36;
+let ourRank = 0;
+D.others.forEach((o, i) => { ourRank += above(o.v); });
+D.others.forEach((o, i) => {
+  const el = document.getElementById('r' + i);
+  el.style.top = ((i + (1 - above(o.v))) * rowH) + 'px';
+  el.querySelector('.b').style.width = (o.v * 100) + '%';
+});
+const me = document.getElementById('ours');
+me.style.top = (ourRank * rowH) + 'px';
+const b = me.querySelector('.b');
+b.style.width = (v * 100) + '%';
+const mix = (a, c) => Math.round(a + (c - a) * p);
+b.style.background = `rgb(${mix(37, 0)},${mix(125, 184)},${mix(224, 148)})`;
+me.querySelector('.v').textContent = v.toFixed(2);
+me.querySelector('.n').textContent = p < 0.02 ? 'Inkling-2-Mini, base' : (p > 0.98 ? 'Inkling-2-Mini, trained with Halo' : 'Inkling-2-Mini');
+document.getElementById('big').style.opacity = ease((t - T0 - DUR - 0.2) / 0.4);
+</script>

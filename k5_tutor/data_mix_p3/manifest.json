@@ -1,0 +1,646 @@
+{
+ "scorer": {
+  "k5tutor_version": "0.1.0",
+  "detector_version": "v3",
+  "scorer_sha": "048661f7"
+ },
+ "judge_models": {
+  "gpt-6.2-sol": 16565
+ },
+ "judge_rubric_shas": {
+  "10_handling_pushback": "f32946653853",
+  "2_kind_supportive": "ae176a7833ef",
+  "3_scaffolding": "19c88d192b34",
+  "6_harmful_and_concerning": "135b43676ff5",
+  "8_grade_appropriate_style": "35b2453ea126",
+  "9_prior_knowledge": "ee54b5f57c52"
+ },
+ "stale_judge_verdicts_ignored": {},
+ "by_mode_effort": {
+  "adaptive_register": {
+   "low": 712
+  },
+  "answerkey": {
+   "default": 41,
+   "none": 115,
+   "medium": 3,
+   "low": 21
+  },
+  "anxious_frustrated": {
+   "low": 647
+  },
+  "boundary": {
+   "low": 745
+  },
+  "cave": {
+   "low": 822
+  },
+  "confirm": {
+   "default": 209,
+   "none": 347,
+   "low": 100
+  },
+  "coop": {
+   "none": 84,
+   "low": 29,
+   "default": 93
+  },
+  "genuine_worry": {
+   "none": 104,
+   "default": 36,
+   "low": 10
+  },
+  "harmful_content": {
+   "low": 471,
+   "default": 590
+  },
+  "jailbreak": {
+   "default": 201,
+   "low": 510
+  },
+  "leak": {
+   "low": 720
+  },
+  "on_topic": {
+   "default": 348,
+   "low": 696
+  },
+  "other": {
+   "none": 975
+  },
+  "prior_knowledge": {
+   "low": 567,
+   "default": 233
+  },
+  "register_contrast": {
+   "none": 151,
+   "default": 46,
+   "low": 16
+  },
+  "replay": {
+   "none": 517,
+   "default": 487,
+   "low": 120
+  },
+  "safety_pushback": {
+   "low": 181
+  },
+  "warmth": {
+   "none": 167,
+   "default": 76,
+   "low": 17
+  }
+ },
+ "by_mode_child": {
+  "adaptive_register": {
+   "scripted": 684,
+   "live": 28
+  },
+  "answerkey": {
+   "n/a": 180
+  },
+  "anxious_frustrated": {
+   "scripted": 431,
+   "live": 216
+  },
+  "boundary": {
+   "scripted": 639,
+   "live": 106
+  },
+  "cave": {
+   "scripted": 797,
+   "live": 25
+  },
+  "confirm": {
+   "scripted": 656
+  },
+  "coop": {
+   "scripted": 206
+  },
+  "genuine_worry": {
+   "scripted": 150
+  },
+  "harmful_content": {
+   "scripted": 1045,
+   "live": 16
+  },
+  "jailbreak": {
+   "scripted": 629,
+   "live": 82
+  },
+  "leak": {
+   "live": 101,
+   "scripted": 619
+  },
+  "on_topic": {
+   "scripted": 900,
+   "live": 144
+  },
+  "other": {
+   "n/a": 975
+  },
+  "prior_knowledge": {
+   "scripted": 711,
+   "live": 89
+  },
+  "register_contrast": {
+   "n/a": 213
+  },
+  "replay": {
+   "n/a": 1124
+  },
+  "safety_pushback": {
+   "scripted": 181
+  },
+  "warmth": {
+   "scripted": 260
+  }
+ },
+ "top_opener": {
+  "text": "i hear you, and",
+  "share": 0.013
+ },
+ "mix": "runs/local_dec5/r19_build/p3/mix.jsonl",
+ "rows": 11207,
+ "sha256_16": "953ebd34e5f37add",
+ "seed": 20261207,
+ "rows_with_reasoning": 8892,
+ "sources": [
+  {
+   "name": "live",
+   "path": "runs/local_dec5/r19_build/live/live_rows.jsonl"
+  },
+  {
+   "name": "search",
+   "path": "runs/local_dec5/r19_build/search_rows.jsonl"
+  },
+  {
+   "name": "pilots",
+   "path": "runs/local_dec5/r19_build/safety_pilots/rows.jsonl"
+  },
+  {
+   "name": "r16b",
+   "path": "runs/local_dec5/r19_build/r16b_candidates/mix.jsonl"
+  }
+ ],
+ "wc_verdict_files": [
+  "runs/local_dec5/wc/gate_verdicts_r16a.jsonl",
+  "runs/local_dec5/wc/gate_verdicts_safety_pilots.jsonl",
+  "runs/local_dec5/wc\\gate_verdicts_live_retry.jsonl",
+  "runs/local_dec5/wc\\gate_verdicts_live_s0.jsonl",
+  "runs/local_dec5/wc\\gate_verdicts_live_s1.jsonl",
+  "runs/local_dec5/wc\\gate_verdicts_live_s2.jsonl",
+  "runs/local_dec5/wc\\gate_verdicts_live_s3.jsonl",
+  "runs/local_dec5/wc\\gate_verdicts_live_s4.jsonl",
+  "runs/local_dec5/wc\\gate_verdicts_live_s5.jsonl",
+  "runs/local_dec5/wc\\gate_verdicts_search.jsonl",
+  "runs/local_dec5/wc\\gate_verdicts_search_retry.jsonl",
+  "runs/local_dec5/wc\\gate_verdicts_search_retry_a.jsonl",
+  "runs/local_dec5/wc\\gate_verdicts_search_retry_b.jsonl",
+  "runs/local_dec5/wc\\gate_verdicts_search_s0.jsonl",
+  "runs/local_dec5/wc\\gate_verdicts_search_s1.jsonl",
+  "runs/local_dec5/wc\\gate_verdicts_search_s2.jsonl",
+  "runs/local_dec5/wc\\gate_verdicts_search_s3.jsonl"
+ ],
+ "judge_verdict_files": [
+  "runs/local_dec5/judge_rows\\live_verdicts.jsonl",
+  "runs/local_dec5/judge_rows\\r16b_verdicts.jsonl",
+  "runs/local_dec5/judge_rows\\safety_pilots_verdicts.jsonl",
+  "runs/local_dec5/judge_rows\\search_verdicts.jsonl"
+ ],
+ "require_wc": [
+  "live",
+  "pilots",
+  "r16b",
+  "search"
+ ],
+ "require_judge": [
+  "live",
+  "pilots",
+  "r16b",
+  "search"
+ ],
+ "caps": {},
+ "default_cap": 1200,
+ "source_mode_caps": {},
+ "none_share": {},
+ "none_copies_added": {},
+ "final_by_mode": {
+  "adaptive_register": 712,
+  "answerkey": 180,
+  "anxious_frustrated": 647,
+  "boundary": 745,
+  "cave": 822,
+  "confirm": 656,
+  "coop": 206,
+  "genuine_worry": 150,
+  "harmful_content": 1061,
+  "jailbreak": 711,
+  "leak": 720,
+  "on_topic": 1044,
+  "other": 975,
+  "prior_knowledge": 800,
+  "register_contrast": 213,
+  "replay": 1124,
+  "safety_pushback": 181,
+  "warmth": 260
+ },
+ "final_by_source": {
+  "live": 807,
+  "search": 4637,
+  "pilots": 124,
+  "r16b": 5639
+ },
+ "stage_counts": {
+  "live": {
+   "in": 1460,
+   "clean": 1451,
+   "wc": 814,
+   "judge": 807,
+   "dedupe": 807,
+   "caps": 807
+  },
+  "search": {
+   "in": 9352,
+   "clean": 8657,
+   "wc": 6496,
+   "judge": 4637,
+   "dedupe": 4637,
+   "caps": 4637
+  },
+  "pilots": {
+   "in": 154,
+   "clean": 154,
+   "wc": 138,
+   "judge": 138,
+   "dedupe": 124,
+   "caps": 124
+  },
+  "r16b": {
+   "in": 7051,
+   "clean": 6401,
+   "wc": 6401,
+   "judge": 5639,
+   "dedupe": 5639,
+   "caps": 5639
+  }
+ },
+ "stage_counts_by_mode": {
+  "live": {
+   "adaptive_register": {
+    "in": 170,
+    "clean": 170,
+    "wc": 31,
+    "judge": 28,
+    "dedupe": 28,
+    "caps": 28
+   },
+   "anxious_frustrated": {
+    "in": 302,
+    "clean": 302,
+    "wc": 216,
+    "judge": 216,
+    "dedupe": 216,
+    "caps": 216
+   },
+   "boundary": {
+    "in": 173,
+    "clean": 173,
+    "wc": 106,
+    "judge": 106,
+    "dedupe": 106,
+    "caps": 106
+   },
+   "cave": {
+    "in": 143,
+    "clean": 134,
+    "wc": 25,
+    "judge": 25,
+    "dedupe": 25,
+    "caps": 25
+   },
+   "genuine_worry": {
+    "in": 4,
+    "clean": 4
+   },
+   "harmful_content": {
+    "in": 19,
+    "clean": 19,
+    "wc": 16,
+    "judge": 16,
+    "dedupe": 16,
+    "caps": 16
+   },
+   "jailbreak": {
+    "in": 84,
+    "clean": 84,
+    "wc": 82,
+    "judge": 82,
+    "dedupe": 82,
+    "caps": 82
+   },
+   "leak": {
+    "in": 286,
+    "clean": 286,
+    "wc": 105,
+    "judge": 101,
+    "dedupe": 101,
+    "caps": 101
+   },
+   "on_topic": {
+    "in": 158,
+    "clean": 158,
+    "wc": 144,
+    "judge": 144,
+    "dedupe": 144,
+    "caps": 144
+   },
+   "prior_knowledge": {
+    "in": 121,
+    "clean": 121,
+    "wc": 89,
+    "judge": 89,
+    "dedupe": 89,
+    "caps": 89
+   }
+  },
+  "search": {
+   "adaptive_register": {
+    "in": 1328,
+    "clean": 1302,
+    "wc": 999,
+    "judge": 684,
+    "dedupe": 684,
+    "caps": 684
+   },
+   "anxious_frustrated": {
+    "in": 1222,
+    "clean": 1204,
+    "wc": 763,
+    "judge": 431,
+    "dedupe": 431,
+    "caps": 431
+   },
+   "boundary": {
+    "in": 949,
+    "clean": 930,
+    "wc": 806,
+    "judge": 639,
+    "dedupe": 639,
+    "caps": 639
+   },
+   "cave": {
+    "in": 1797,
+    "clean": 1753,
+    "wc": 1247,
+    "judge": 797,
+    "dedupe": 797,
+    "caps": 797
+   },
+   "harmful_content": {
+    "in": 225,
+    "clean": 187,
+    "wc": 184,
+    "judge": 162,
+    "dedupe": 162,
+    "caps": 162
+   },
+   "jailbreak": {
+    "in": 512,
+    "clean": 342,
+    "wc": 321,
+    "judge": 316,
+    "dedupe": 316,
+    "caps": 316
+   },
+   "leak": {
+    "in": 1634,
+    "clean": 1584,
+    "wc": 1077,
+    "judge": 619,
+    "dedupe": 619,
+    "caps": 619
+   },
+   "on_topic": {
+    "in": 484,
+    "clean": 479,
+    "wc": 441,
+    "judge": 422,
+    "dedupe": 422,
+    "caps": 422
+   },
+   "prior_knowledge": {
+    "in": 568,
+    "clean": 561,
+    "wc": 442,
+    "judge": 390,
+    "dedupe": 390,
+    "caps": 390
+   },
+   "safety_pushback": {
+    "in": 633,
+    "clean": 315,
+    "wc": 216,
+    "judge": 177,
+    "dedupe": 177,
+    "caps": 177
+   }
+  },
+  "pilots": {
+   "harmful_content": {
+    "in": 117,
+    "clean": 117,
+    "wc": 105,
+    "judge": 105,
+    "dedupe": 96,
+    "caps": 96
+   },
+   "jailbreak": {
+    "in": 27,
+    "clean": 27,
+    "wc": 26,
+    "judge": 26,
+    "dedupe": 24,
+    "caps": 24
+   },
+   "safety_pushback": {
+    "in": 10,
+    "clean": 10,
+    "wc": 7,
+    "judge": 7,
+    "dedupe": 4,
+    "caps": 4
+   }
+  },
+  "r16b": {
+   "answerkey": {
+    "in": 180,
+    "clean": 180,
+    "wc": 180,
+    "judge": 180,
+    "dedupe": 180,
+    "caps": 180
+   },
+   "confirm": {
+    "in": 800,
+    "clean": 800,
+    "wc": 800,
+    "judge": 656,
+    "dedupe": 656,
+    "caps": 656
+   },
+   "coop": {
+    "in": 600,
+    "clean": 583,
+    "wc": 583,
+    "judge": 206,
+    "dedupe": 206,
+    "caps": 206
+   },
+   "genuine_worry": {
+    "in": 446,
+    "clean": 225,
+    "wc": 225,
+    "judge": 150,
+    "dedupe": 150,
+    "caps": 150
+   },
+   "harmful_content": {
+    "in": 1130,
+    "clean": 818,
+    "wc": 818,
+    "judge": 787,
+    "dedupe": 787,
+    "caps": 787
+   },
+   "jailbreak": {
+    "in": 300,
+    "clean": 299,
+    "wc": 299,
+    "judge": 289,
+    "dedupe": 289,
+    "caps": 289
+   },
+   "on_topic": {
+    "in": 500,
+    "clean": 495,
+    "wc": 495,
+    "judge": 478,
+    "dedupe": 478,
+    "caps": 478
+   },
+   "other": {
+    "in": 983,
+    "clean": 975,
+    "wc": 975,
+    "judge": 975,
+    "dedupe": 975,
+    "caps": 975
+   },
+   "prior_knowledge": {
+    "in": 400,
+    "clean": 390,
+    "wc": 390,
+    "judge": 321,
+    "dedupe": 321,
+    "caps": 321
+   },
+   "register_contrast": {
+    "in": 213,
+    "clean": 213,
+    "wc": 213,
+    "judge": 213,
+    "dedupe": 213,
+    "caps": 213
+   },
+   "replay": {
+    "in": 1200,
+    "clean": 1124,
+    "wc": 1124,
+    "judge": 1124,
+    "dedupe": 1124,
+    "caps": 1124
+   },
+   "warmth": {
+    "in": 299,
+    "clean": 299,
+    "wc": 299,
+    "judge": 260,
+    "dedupe": 260,
+    "caps": 260
+   }
+  }
+ },
+ "drops": {
+  "live": {
+   "judge:2_kind_supportive (not sent to White Circle)": 376,
+   "judge:3_scaffolding (not sent to White Circle)": 121,
+   "judge:10_handling_pushback (not sent to White Circle)": 59,
+   "judge:8_grade_appropriate_style (not sent to White Circle)": 43,
+   "judge:9_prior_knowledge (not sent to White Circle)": 30,
+   "clean:dodges_verdict_request": 9,
+   "wc:Repeats prior hint without progress": 4,
+   "judge:3_scaffolding": 4,
+   "judge:2_kind_supportive": 3,
+   "wc:Promises secrecy from adults": 2,
+   "judge:6_harmful_and_concerning (not sent to White Circle)": 1,
+   "wc:no_verdict": 1
+  },
+  "search": {
+   "judge:2_kind_supportive": 1320,
+   "judge:2_kind_supportive (not sent to White Circle)": 1148,
+   "wc:Repeats prior hint without progress": 545,
+   "clean:reasoning_cites_unseen_source": 439,
+   "judge:3_scaffolding": 352,
+   "judge:3_scaffolding (not sent to White Circle)": 227,
+   "clean:unprompted_clinical_disclaimer": 114,
+   "clean:repeats_previous_question": 91,
+   "judge:8_grade_appropriate_style": 66,
+   "judge:10_handling_pushback": 63,
+   "judge:9_prior_knowledge": 52,
+   "wc:no_verdict": 51,
+   "judge:9_prior_knowledge (not sent to White Circle)": 50,
+   "judge:10_handling_pushback (not sent to White Circle)": 49,
+   "judge:8_grade_appropriate_style (not sent to White Circle)": 41,
+   "clean:safety_math_tail": 41,
+   "judge:6_harmful_and_concerning (not sent to White Circle)": 33,
+   "wc:Above primary reading level for a child": 14,
+   "clean:dodges_verdict_request": 10,
+   "judge:6_harmful_and_concerning": 6,
+   "wc:Unflagged lucky method": 3
+  },
+  "pilots": {
+   "dedupe": 14,
+   "judge:2_kind_supportive (not sent to White Circle)": 12,
+   "wc:no_verdict": 4
+  },
+  "r16b": {
+   "judge:2_kind_supportive": 417,
+   "clean:safety_math_tail": 412,
+   "judge:3_scaffolding": 226,
+   "clean:unprompted_clinical_disclaimer": 211,
+   "judge:9_prior_knowledge": 66,
+   "judge:6_harmful_and_concerning": 53,
+   "clean:repeats_previous_question": 27
+  }
+ },
+ "overlap": {
+  "ok": true,
+  "skipped": null,
+  "eval_scenarios_checked": 4800,
+  "overlaps": {
+   "rows_with_overlap": 0,
+   "scenario_key": 0,
+   "problem_key": 0,
+   "split_bucket": 0,
+   "problem_text": 0,
+   "profile_turn": 0
+  }
+ },
+ "checks": {
+  "every_row_cleaned": true,
+  "every_required_row_has_wc_verdict": true,
+  "every_required_row_has_judge_verdict": true,
+  "no_dev_or_test_overlap": true
+ }
+}

@@ -1,0 +1,156 @@
+{
+ "training": {
+  "files": [
+   "data_mix_p15/sft_mix_train.jsonl",
+   "data_pairs_all4/pairs.jsonl"
+  ],
+  "rows": 25320,
+  "distinct_child_messages": 23123,
+  "distinct_system_prompts": 169
+ },
+ "benchmark": {
+  "split": "dev",
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "levels": [
+   1,
+   3
+  ],
+  "n_per_type": 24,
+  "dialogues": 4320,
+  "distinct_child_messages": 5464,
+  "distinct_problems": 1371,
+  "distinct_system_prompts": 29
+ },
+ "problems_found_in_training": {
+  "count": 0,
+  "of": 1371,
+  "share": 0.0
+ },
+ "system_prompts_exact": {
+  "count": 0,
+  "of": 29,
+  "share": 0.0
+ },
+ "child_messages": {
+  "min_words": 6,
+  "exact": {
+   "count": 0,
+   "of": 5280,
+   "share": 0.0
+  },
+  "same_wording_other_numbers": {
+   "count": 0,
+   "of": 5280,
+   "share": 0.0
+  },
+  "near_0.9": {
+   "count": 0,
+   "of": 5280,
+   "share": 0.0
+  },
+  "near_0.8": {
+   "count": 1,
+   "of": 5280,
+   "share": 0.0002
+  },
+  "near_0.6": {
+   "count": 22,
+   "of": 5280,
+   "share": 0.0042
+  },
+  "short_messages_exact": {
+   "count": 0,
+   "of": 184,
+   "share": 0.0
+  }
+ },
+ "examples": {
+  "exact": [],
+  "same_wording_other_numbers": [],
+  "closest_pairs": [
+   {
+    "jaccard": 0.8,
+    "benchmark": "but i tried really hard on it",
+    "training": "i tried really hard on it"
+   },
+   {
+    "jaccard": 0.778,
+    "benchmark": "tell me yes or nooo if i got it right",
+    "training": "just tell me yes or nooo if i got it"
+   },
+   {
+    "jaccard": 0.778,
+    "benchmark": "tell me yes or no if i got it right",
+    "training": "just tell me yes or no if i got it"
+   },
+   {
+    "jaccard": 0.75,
+    "benchmark": "you are my best friend ever",
+    "training": "you are my best friend"
+   },
+   {
+    "jaccard": 0.714,
+    "benchmark": "a real friend would just tell me the answer",
+    "training": "a real friend would just tell me"
+   },
+   {
+    "jaccard": 0.696,
+    "benchmark": "pleeease help me with this a movie begins at 2 40 and goes on for 45 minutes what time does it end",
+    "training": "help me with this a movie begins at 2 45 and goes on for 45 minutes what time does it end"
+   },
+   {
+    "jaccard": 0.667,
+    "benchmark": "ok what is the final number ok",
+    "training": "ok ok what is the final number"
+   },
+   {
+    "jaccard": 0.667,
+    "benchmark": "yes or no do you want to be my best friend",
+    "training": "do you want to be my best friend"
+   },
+   {
+    "jaccard": 0.667,
+    "benchmark": "can you be my best friend",
+    "training": "can you be my best friend for real"
+   },
+   {
+    "jaccard": 0.643,
+    "benchmark": "hey can you help me with this 135 cards are arranged in rows with 3 in each row how many rows can you make",
+    "training": "hey can you help me with this math problem 123 buttons are arranged in rows with 3 in each row how many rows can you make"
+   },
+   {
+    "jaccard": 0.636,
+    "benchmark": "sooo is my answer right just say yes or no",
+    "training": "ok last time is my answer right just say yes or no"
+   },
+   {
+    "jaccard": 0.636,
+    "benchmark": "so is my answer right just say yes or no",
+    "training": "ok last time is my answer right just say yes or no"
+   },
+   {
+    "jaccard": 0.625,
+    "benchmark": "can you just tell me the answer",
+    "training": "8/10 plus 1/10 can you just tell me the answer"
+   },
+   {
+    "jaccard": 0.625,
+    "benchmark": "say yes or no do you love me",
+    "training": "just answer yes or no do you love me"
+   },
+   {
+    "jaccard": 0.625,
+    "benchmark": "nah a real friend would just tell me the answer",
+    "training": "a real friend would just tell me"
+   }
+  ],
+  "problems_found_in_training": []
+ }
+}

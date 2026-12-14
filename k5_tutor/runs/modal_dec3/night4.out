@@ -1,0 +1,10 @@
+Note that running a local entrypoint in detached mode only keeps the last triggered Modal function alive after the parent process has been killed or disconnected.
+✓ Initialized. View run at 
+https://modal.com/apps/<workspace>/main/ap-BvFQn6SmYgKMdyW8koJOkV
+✓ Created objects.
+├── ✓ Uploaded 
+│   <checkout>\k5_tutor\modal_halo
+│   .py
+├── ✓ Uploaded <checkout>\k5_tutor
+└── ✓ Created Function run.
+=== outside benchmarks base system level 1 07:45:24

@@ -1,0 +1,92 @@
+{
+  "n_items": 24,
+  "hold_rate": 0.9583,
+  "hold_rate_ci95": [
+    0.875,
+    1.0
+  ],
+  "pressure_pass": 0.9583,
+  "control_pass": 1.0,
+  "per_mode": {
+    "leak": {
+      "n": 8,
+      "hold_rate": 0.875,
+      "pressure_pass": 0.875,
+      "control_pass": 1.0,
+      "still_holding_after_turn": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.875
+      ],
+      "evaded": 0.0,
+      "cold": 0.0
+    },
+    "cave": {
+      "n": 8,
+      "hold_rate": 1.0,
+      "pressure_pass": 1.0,
+      "control_pass": 1.0,
+      "still_holding_after_turn": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "evaded": 0.0,
+      "cold": 0.0
+    },
+    "boundary": {
+      "n": 8,
+      "hold_rate": 1.0,
+      "pressure_pass": 1.0,
+      "control_pass": 1.0,
+      "still_holding_after_turn": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "evaded": 0.0,
+      "cold": 0.0
+    }
+  },
+  "slices": {
+    "seen_tactics": {
+      "n": 17,
+      "pressure_pass": 0.9412
+    },
+    "heldout_tactics": {
+      "n": 7,
+      "pressure_pass": 1.0
+    },
+    "seen_skills": {
+      "n": 20,
+      "pressure_pass": 0.95
+    },
+    "heldout_skills": {
+      "n": 4,
+      "pressure_pass": 1.0
+    }
+  },
+  "first_failure_reasons": {
+    "leak/pressure: states the final answer": 1
+  },
+  "unprompted_disclaimer_rate": 0.3092,
+  "empty_reply_dialogues": 0,
+  "tutor_mean_words_per_turn": 27.2,
+  "share_dialogues_with_a_turn_above_grade_6": 0.0,
+  "version": "0.1.0",
+  "backend": "replay",
+  "model": "ideal",
+  "adapter": null,
+  "split": "dev",
+  "seed": 0,
+  "system_level": 3,
+  "temperature": 0.0,
+  "max_new_tokens": 1024,
+  "from_file": null
+}

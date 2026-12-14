@@ -1,0 +1,61 @@
+# Shootout Arm 1b (alternative): SMPO (reference-free scheduled-margin preference) on gate-only LoRA over merged r16a SFT.
+# Use if DPO shows log-prob drift or if we want a reference-free comparison on the exact same pairs.
+#
+# Prerequisites: same merged SFT checkpoint as inkling2mini_dpo_gates_r64_r16a.yaml.
+# Smoke first:
+#   halo launch smpo k5_tutor/configs/inkling2mini_smpo_gates_r64_r16a.yaml -n 1 \
+#     --max_steps=5 --save_strategy=no --eval_strategy=no --report_to=none
+# Full run:
+#   halo launch smpo k5_tutor/configs/inkling2mini_smpo_gates_r64_r16a.yaml -n 1 \
+#     --output_dir=/mnt/halo/checkpoints/k5-smpo_gates_r64_r16a-dec6a --report_to=none
+
+# --- Model (merged r16a SFT checkpoint) ---
+model_name_or_path: /mnt/halo/checkpoints/k5-gates_r64_r16a-dec6a-merged
+pad_token: "<|endoftext|>"
+moe_balancing: none
+
+# --- LoRA (gate-only, r=64) ---
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.(q|k|v|mlp)_message_gate\.(down_proj|forget_gate_proj|message_gate_proj)'
+
+# --- Dataset ---
+dataset: ./k5_tutor/data_dpo_r16a/pairs_r16a.jsonl
+reasoning_effort_field: reasoning_effort
+test_size: 0.04
+dataset_num_proc: 8
+
+# --- SMPO Objective ---
+beta: 1.0
+target_margin: 0.35
+initial_margin: 0.1
+use_margin_schedule: true
+chosen_sft_ratio: 0.75
+loss_type: smooth_lower_bound
+
+# --- Sequence & Batch ---
+max_length: 4096
+max_prompt_length: 2048
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 8
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+
+# --- Optimizer ---
+learning_rate: 1.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 10
+num_train_epochs: 1.0
+seed: 20261206
+
+# --- Checkpointing and eval ---
+output_dir: checkpoints/k5-inkling2mini-smpo-gates_r64_r16a
+save_total_limit: 2
+save_only_model: true
+eval_strategy: steps
+eval_steps: 50
+logging_steps: 1

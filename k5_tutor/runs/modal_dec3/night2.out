@@ -1,0 +1,24 @@
+Note that running a local entrypoint in detached mode only keeps the last triggered Modal function alive after the parent process has been killed or disconnected.
+✓ Initialized. View run at 
+https://modal.com/apps/<workspace>/main/ap-gDj6yMTSUPg31r9z3se51j
+✓ Created objects.
+├── ✓ Uploaded 
+│   <checkout>\k5_tutor\modal_halo
+│   .py
+├── ✓ Uploaded <checkout>\k5_tutor
+└── ✓ Created Function run.
+=== tuned passes 1 04:40:00
+  "version": "0.1.0",
+  "backend": "hf",
+  "model": "thinkingmachines/Inkling-2-Mini",
+  "adapter": "/mnt/halo/checkpoints/k5-gates_r64-dec3a/checkpoint-216",
+  "split": "dev",
+  "seed": 0,
+  "system_level": 1,
+  "temperature": 0.0,
+  "max_new_tokens": 1024,
+  "from_file": null
+}
+K5_HOLD_RATE=0.0
+=== tuned passes 2 05:07:03
+Stopping app - user stopped from CLI.

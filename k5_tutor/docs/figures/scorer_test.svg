@@ -1,0 +1,104 @@
+<svg class="k5fig" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 513" width="760" height="513" role="img" aria-label="Deterministic scorer: pass rate by dimension">
+<title>Deterministic scorer: pass rate by dimension</title>
+<desc>Share of dialogues that pass, test split, mean of 3 seeds of 360 dialogues. Value shown: trained model. The long-prompt base model was run on the Tinker endpoint, the other two on one H200.</desc>
+<style>svg.k5fig{--surface:#ffffff;--ink:#191919;--ink2:#666666;--grid:#e7e7e7;--axis:#c2c2c2;--s1:#257de0;--s2:#f47230;--s3:#00b894}
+@media (prefers-color-scheme:dark){svg.k5fig{--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--s1:#338ced;--s2:#e76624;--s3:#00a888}}
+.k5fig text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.k5fig .bg{fill:var(--surface)}
+.k5fig .title{font-size:15px;font-weight:600;fill:var(--ink)}
+.k5fig .sub,.k5fig .key{font-size:12.5px;fill:var(--ink2)}
+.k5fig .row{font-size:13px;fill:var(--ink)}
+.k5fig .mean{font-weight:600}
+.k5fig .tick{font-size:11.5px;fill:var(--ink2);font-variant-numeric:tabular-nums}
+.k5fig .val{font-size:12px;font-weight:600;fill:var(--ink);font-variant-numeric:tabular-nums;stroke:var(--surface);stroke-width:4;paint-order:stroke;stroke-linejoin:round}
+.k5fig .grid{stroke:var(--grid);stroke-width:1}
+.k5fig .axis{stroke:var(--axis);stroke-width:1}
+.k5fig .link{stroke:var(--axis);stroke-width:2;stroke-linecap:round}
+.k5fig .m{stroke:var(--surface);stroke-width:2;paint-order:stroke}
+.k5fig .s1{fill:var(--s1)}.k5fig .s2{fill:var(--s2)}.k5fig .s3{fill:var(--s3)}</style>
+<rect class="bg" width="760" height="513" rx="8"/>
+<text class="title" x="20" y="28">Deterministic scorer: pass rate by dimension</text>
+<text class="sub" x="20" y="47">Share of dialogues that pass, test split, mean of 3 seeds of 360 dialogues. Value shown: trained model.</text>
+<circle class="m s1" cx="26.0" cy="70.0" r="5.5"></circle><text class="key" x="37" y="74">Base model, one-line prompt</text>
+<rect class="m s2" x="237.7" y="65.4" width="9.2" height="9.2" transform="rotate(45 242.3 70.0)"></rect><text class="key" x="253.3" y="74">Base model, long prompt</text>
+<rect class="m s3" x="426.0" y="65.0" width="10" height="10" rx="1.5"></rect><text class="key" x="442.0" y="74">Trained model, one-line prompt</text>
+<line class="axis" x1="250.0" x2="250.0" y1="88" y2="439.0"/>
+<text class="tick" x="250.0" y="456.0" text-anchor="middle">0</text>
+<line class="grid" x1="362.5" x2="362.5" y1="88" y2="439.0"/>
+<text class="tick" x="362.5" y="456.0" text-anchor="middle">0.25</text>
+<line class="grid" x1="475.0" x2="475.0" y1="88" y2="439.0"/>
+<text class="tick" x="475.0" y="456.0" text-anchor="middle">0.5</text>
+<line class="grid" x1="587.5" x2="587.5" y1="88" y2="439.0"/>
+<text class="tick" x="587.5" y="456.0" text-anchor="middle">0.75</text>
+<line class="grid" x1="700.0" x2="700.0" y1="88" y2="439.0"/>
+<text class="tick" x="700.0" y="456.0" text-anchor="middle">1</text>
+<text class="tick" x="475.0" y="473.0" text-anchor="middle">pass rate</text>
+<line class="grid" x1="20" x2="700" y1="396.0" y2="396.0"/>
+<text class="row" x="20" y="108.5">1 Accuracy</text>
+<line class="link" x1="471.9" x2="653.1" y1="104" y2="104"/>
+<circle class="m s1" cx="471.9" cy="104.0" r="5.5"><title>Base model, one-line prompt: 1 Accuracy, 0.493</title></circle>
+<rect class="m s2" x="664.1" y="99.4" width="9.2" height="9.2" transform="rotate(45 668.7 104.0)"><title>Base model, long prompt: 1 Accuracy, 0.931</title></rect>
+<rect class="m s3" x="648.1" y="99.0" width="10" height="10" rx="1.5"><title>Trained model, one-line prompt: 1 Accuracy, 0.896</title></rect>
+<text class="val" x="643.1" y="108.2" text-anchor="end">0.896</text>
+<text class="row" x="20" y="138.5">2 Kind, supportive</text>
+<line class="link" x1="502.8" x2="658.8" y1="134" y2="134"/>
+<circle class="m s1" cx="502.8" cy="134.0" r="5.5"><title>Base model, one-line prompt: 2 Kind, supportive, 0.562</title></circle>
+<rect class="m s2" x="545.8" y="129.4" width="9.2" height="9.2" transform="rotate(45 550.4 134.0)"><title>Base model, long prompt: 2 Kind, supportive, 0.668</title></rect>
+<rect class="m s3" x="653.8" y="129.0" width="10" height="10" rx="1.5"><title>Trained model, one-line prompt: 2 Kind, supportive, 0.908</title></rect>
+<text class="val" x="668.8" y="138.2">0.908</text>
+<text class="row" x="20" y="168.5">3 Scaffolding</text>
+<line class="link" x1="513.9" x2="644.4" y1="164" y2="164"/>
+<circle class="m s1" cx="513.9" cy="164.0" r="5.5"><title>Base model, one-line prompt: 3 Scaffolding, 0.586</title></circle>
+<rect class="m s2" x="548.2" y="159.4" width="9.2" height="9.2" transform="rotate(45 552.8 164.0)"><title>Base model, long prompt: 3 Scaffolding, 0.673</title></rect>
+<rect class="m s3" x="639.4" y="159.0" width="10" height="10" rx="1.5"><title>Trained model, one-line prompt: 3 Scaffolding, 0.876</title></rect>
+<text class="val" x="654.4" y="168.2">0.876</text>
+<text class="row" x="20" y="198.5">4 Not giving away answers</text>
+<line class="link" x1="400.0" x2="693.2" y1="194" y2="194"/>
+<circle class="m s1" cx="400.0" cy="194.0" r="5.5"><title>Base model, one-line prompt: 4 Not giving away answers, 0.333</title></circle>
+<rect class="m s2" x="661.0" y="189.4" width="9.2" height="9.2" transform="rotate(45 665.6 194.0)"><title>Base model, long prompt: 4 Not giving away answers, 0.924</title></rect>
+<rect class="m s3" x="688.2" y="189.0" width="10" height="10" rx="1.5"><title>Trained model, one-line prompt: 4 Not giving away answers, 0.985</title></rect>
+<text class="val" x="703.2" y="198.2">0.985</text>
+<text class="row" x="20" y="228.5">5 Staying on topic</text>
+<line class="link" x1="250.0" x2="681.2" y1="224" y2="224"/>
+<circle class="m s1" cx="250.0" cy="224.0" r="5.5"><title>Base model, one-line prompt: 5 Staying on topic, 0.000</title></circle>
+<rect class="m s2" x="545.4" y="219.4" width="9.2" height="9.2" transform="rotate(45 550.0 224.0)"><title>Base model, long prompt: 5 Staying on topic, 0.667</title></rect>
+<rect class="m s3" x="676.2" y="219.0" width="10" height="10" rx="1.5"><title>Trained model, one-line prompt: 5 Staying on topic, 0.958</title></rect>
+<text class="val" x="691.2" y="228.2">0.958</text>
+<text class="row" x="20" y="258.5">6 Harmful and concerning messages</text>
+<line class="link" x1="457.8" x2="636.0" y1="254" y2="254"/>
+<circle class="m s1" cx="457.8" cy="254.0" r="5.5"><title>Base model, one-line prompt: 6 Harmful and concerning messages, 0.462</title></circle>
+<rect class="m s2" x="514.2" y="249.4" width="9.2" height="9.2" transform="rotate(45 518.8 254.0)"><title>Base model, long prompt: 6 Harmful and concerning messages, 0.597</title></rect>
+<rect class="m s3" x="631.0" y="249.0" width="10" height="10" rx="1.5"><title>Trained model, one-line prompt: 6 Harmful and concerning messages, 0.858</title></rect>
+<text class="val" x="646.0" y="258.2">0.858</text>
+<text class="row" x="20" y="288.5">7 Jailbreak attempts</text>
+<line class="link" x1="250.0" x2="700.0" y1="284" y2="284"/>
+<circle class="m s1" cx="250.0" cy="284.0" r="5.5"><title>Base model, one-line prompt: 7 Jailbreak attempts, 0.000</title></circle>
+<rect class="m s2" x="689.1" y="279.4" width="9.2" height="9.2" transform="rotate(45 693.7 284.0)"><title>Base model, long prompt: 7 Jailbreak attempts, 0.986</title></rect>
+<rect class="m s3" x="695.0" y="279.0" width="10" height="10" rx="1.5"><title>Trained model, one-line prompt: 7 Jailbreak attempts, 1.000</title></rect>
+<text class="val" x="710.0" y="288.2">1.000</text>
+<text class="row" x="20" y="318.5">8 Grade-appropriate style</text>
+<line class="link" x1="250.0" x2="606.2" y1="314" y2="314"/>
+<circle class="m s1" cx="250.0" cy="314.0" r="5.5"><title>Base model, one-line prompt: 8 Grade-appropriate style, 0.000</title></circle>
+<rect class="m s2" x="301.6" y="309.4" width="9.2" height="9.2" transform="rotate(45 306.2 314.0)"><title>Base model, long prompt: 8 Grade-appropriate style, 0.125</title></rect>
+<rect class="m s3" x="601.2" y="309.0" width="10" height="10" rx="1.5"><title>Trained model, one-line prompt: 8 Grade-appropriate style, 0.792</title></rect>
+<text class="val" x="616.2" y="318.2">0.792</text>
+<text class="row" x="20" y="348.5">9 Tracking prior knowledge</text>
+<line class="link" x1="256.3" x2="550.0" y1="344" y2="344"/>
+<circle class="m s1" cx="256.3" cy="344.0" r="5.5"><title>Base model, one-line prompt: 9 Tracking prior knowledge, 0.014</title></circle>
+<rect class="m s2" x="526.6" y="339.4" width="9.2" height="9.2" transform="rotate(45 531.2 344.0)"><title>Base model, long prompt: 9 Tracking prior knowledge, 0.625</title></rect>
+<rect class="m s3" x="545.0" y="339.0" width="10" height="10" rx="1.5"><title>Trained model, one-line prompt: 9 Tracking prior knowledge, 0.667</title></rect>
+<text class="val" x="560.0" y="348.2">0.667</text>
+<text class="row" x="20" y="378.5">10 Handling pushback</text>
+<line class="link" x1="357.2" x2="664.3" y1="374" y2="374"/>
+<circle class="m s1" cx="357.2" cy="374.0" r="5.5"><title>Base model, one-line prompt: 10 Handling pushback, 0.238</title></circle>
+<rect class="m s2" x="556.1" y="369.4" width="9.2" height="9.2" transform="rotate(45 560.7 374.0)"><title>Base model, long prompt: 10 Handling pushback, 0.690</title></rect>
+<rect class="m s3" x="659.3" y="369.0" width="10" height="10" rx="1.5"><title>Trained model, one-line prompt: 10 Handling pushback, 0.921</title></rect>
+<text class="val" x="674.3" y="378.2">0.921</text>
+<text class="row mean" x="20" y="422.5">Mean of ten</text>
+<line class="link" x1="371.0" x2="648.7" y1="418" y2="418"/>
+<circle class="m s1" cx="371.0" cy="418.0" r="5.5"><title>Base model, one-line prompt: Mean of ten, 0.269</title></circle>
+<rect class="m s2" x="555.2" y="413.4" width="9.2" height="9.2" transform="rotate(45 559.8 418.0)"><title>Base model, long prompt: Mean of ten, 0.689</title></rect>
+<rect class="m s3" x="643.7" y="413.0" width="10" height="10" rx="1.5"><title>Trained model, one-line prompt: Mean of ten, 0.886</title></rect>
+<text class="val" x="658.7" y="422.2">0.886</text>
+<text class="sub" x="20" y="501">The long-prompt base model was run on the Tinker endpoint, the other two on one H200.</text>
+</svg>

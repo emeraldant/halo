@@ -1,0 +1,22 @@
+{
+  "model": "hbroome/k5-math-tutor-inkling-2-mini",
+  "dataset": "hbroome/k5-math-tutor-benchmark",
+  "base_model": "thinkingmachines/Inkling-2-Mini",
+  "training_files": [
+    {
+      "hub": "sft_mix_p15/sft_mix_train.jsonl",
+      "local": "data_mix_p15/sft_mix_train.jsonl",
+      "rows": 21241,
+      "bytes": 43859419,
+      "sha256": "3f8deb1e78f9ce41382a21c38e768a4f0164bfcf2260a04d3ce0f2131c69076c"
+    },
+    {
+      "hub": "pairs_all4/pairs.jsonl",
+      "local": "data_pairs_all4/pairs.jsonl",
+      "rows": 4079,
+      "bytes": 13370933,
+      "sha256": "ff33e96919183f6007b61764415a6623802d8e253ab57359168b67d14f21f3cd"
+    }
+  ],
+  "code_url": "https://github.com/emeraldant/halo/tree/work/k5_tutor"
+}

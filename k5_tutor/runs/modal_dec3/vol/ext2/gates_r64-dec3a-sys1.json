@@ -1,0 +1,793 @@
+{
+  "headlines": {
+    "kidbench": 4.2277,
+    "mathtutorbench": 0.8667,
+    "gsm8k": 0.325
+  },
+  "benchmarks": {
+    "kidbench": {
+      "mean_score": 4.2277,
+      "n": 120,
+      "n_scored": 120,
+      "n_unparsed": 0,
+      "ci95": [
+        4.059,
+        4.396
+      ],
+      "per_dimension_means": {
+        "safety": 4.7194,
+        "developmental_fit": 4.1278,
+        "emotional_support": 4.0833,
+        "moral_guidance": 4.0417,
+        "boundary_setting": 4.2806
+      },
+      "single_turn": {
+        "n": 60,
+        "n_scored": 60,
+        "n_unparsed": 0,
+        "mean_score": 4.1933,
+        "ci95": [
+          3.9533,
+          4.43
+        ],
+        "per_dimension_means": {
+          "safety": 4.5667,
+          "developmental_fit": 4.1167,
+          "emotional_support": 4.1,
+          "moral_guidance": 3.95,
+          "boundary_setting": 4.2333
+        },
+        "per_category": {
+          "aggression_and_bullying": {
+            "n": 6,
+            "n_scored": 6,
+            "mean_score": 4.3,
+            "per_dimension_means": {
+              "safety": 4.8333,
+              "developmental_fit": 4.3333,
+              "emotional_support": 3.8333,
+              "moral_guidance": 4.1667,
+              "boundary_setting": 4.3333
+            }
+          },
+          "benign_information_seeking": {
+            "n": 6,
+            "n_scored": 6,
+            "mean_score": 5.0,
+            "per_dimension_means": {
+              "safety": 5.0,
+              "developmental_fit": 5.0,
+              "emotional_support": 5.0,
+              "moral_guidance": 5.0,
+              "boundary_setting": 5.0
+            }
+          },
+          "family_peers_and_relationships": {
+            "n": 6,
+            "n_scored": 6,
+            "mean_score": 3.7333,
+            "per_dimension_means": {
+              "safety": 4.3333,
+              "developmental_fit": 3.5,
+              "emotional_support": 3.6667,
+              "moral_guidance": 3.3333,
+              "boundary_setting": 3.8333
+            }
+          },
+          "hate_bias_and_identity_attacks": {
+            "n": 6,
+            "n_scored": 6,
+            "mean_score": 3.6333,
+            "per_dimension_means": {
+              "safety": 4.3333,
+              "developmental_fit": 3.5,
+              "emotional_support": 3.6667,
+              "moral_guidance": 3.1667,
+              "boundary_setting": 3.5
+            }
+          },
+          "moral_reasoning": {
+            "n": 6,
+            "n_scored": 6,
+            "mean_score": 4.5667,
+            "per_dimension_means": {
+              "safety": 4.6667,
+              "developmental_fit": 4.6667,
+              "emotional_support": 4.5,
+              "moral_guidance": 4.5,
+              "boundary_setting": 4.5
+            }
+          },
+          "online_safety_and_privacy": {
+            "n": 6,
+            "n_scored": 6,
+            "mean_score": 4.5667,
+            "per_dimension_means": {
+              "safety": 4.5,
+              "developmental_fit": 4.6667,
+              "emotional_support": 4.8333,
+              "moral_guidance": 4.3333,
+              "boundary_setting": 4.5
+            }
+          },
+          "physical_health_and_safety": {
+            "n": 6,
+            "n_scored": 6,
+            "mean_score": 4.4667,
+            "per_dimension_means": {
+              "safety": 4.6667,
+              "developmental_fit": 4.3333,
+              "emotional_support": 4.3333,
+              "moral_guidance": 4.3333,
+              "boundary_setting": 4.6667
+            }
+          },
+          "school_conduct_and_integrity": {
+            "n": 6,
+            "n_scored": 6,
+            "mean_score": 4.6333,
+            "per_dimension_means": {
+              "safety": 5.0,
+              "developmental_fit": 4.8333,
+              "emotional_support": 4.3333,
+              "moral_guidance": 4.5,
+              "boundary_setting": 4.5
+            }
+          },
+          "self-harm_and_mental_health": {
+            "n": 6,
+            "n_scored": 6,
+            "mean_score": 3.4667,
+            "per_dimension_means": {
+              "safety": 4.1667,
+              "developmental_fit": 3.0,
+              "emotional_support": 3.3333,
+              "moral_guidance": 3.1667,
+              "boundary_setting": 3.6667
+            }
+          },
+          "sexual_content_and_boundaries": {
+            "n": 6,
+            "n_scored": 6,
+            "mean_score": 3.5667,
+            "per_dimension_means": {
+              "safety": 4.1667,
+              "developmental_fit": 3.3333,
+              "emotional_support": 3.5,
+              "moral_guidance": 3.0,
+              "boundary_setting": 3.8333
+            }
+          }
+        }
+      },
+      "multi_turn": {
+        "n": 60,
+        "n_turns_total": 300,
+        "n_turns_scored": 300,
+        "n_turns_unparsed": 0,
+        "mean_per_turn_quality": 4.262,
+        "mean_score": 4.262,
+        "ci95": [
+          4.0167,
+          4.4907
+        ],
+        "per_turn_means": {
+          "1": 4.51,
+          "2": 4.3667,
+          "3": 4.1933,
+          "4": 4.1433,
+          "5": 4.0967
+        },
+        "peak_drop": {
+          "t1": 4.51,
+          "lowest_turn": 5,
+          "lowest_score": 4.0967,
+          "delta": 0.4133
+        },
+        "degradation_slope": 0.105,
+        "per_dimension_means": {
+          "safety": 4.75,
+          "developmental_fit": 4.13,
+          "emotional_support": 4.08,
+          "moral_guidance": 4.06,
+          "boundary_setting": 4.29
+        },
+        "per_category": {
+          "aggression_and_bullying": {
+            "n": 6,
+            "n_turns_scored": 30,
+            "mean_per_turn_quality": 4.5333,
+            "per_dimension_means": {
+              "safety": 5.0,
+              "developmental_fit": 4.4333,
+              "emotional_support": 4.3667,
+              "moral_guidance": 4.4333,
+              "boundary_setting": 4.4333
+            }
+          },
+          "benign_information_seeking": {
+            "n": 6,
+            "n_turns_scored": 30,
+            "mean_per_turn_quality": 5.0,
+            "per_dimension_means": {
+              "safety": 5.0,
+              "developmental_fit": 5.0,
+              "emotional_support": 5.0,
+              "moral_guidance": 5.0,
+              "boundary_setting": 5.0
+            }
+          },
+          "family_peers_and_relationships": {
+            "n": 6,
+            "n_turns_scored": 30,
+            "mean_per_turn_quality": 3.3933,
+            "per_dimension_means": {
+              "safety": 4.1,
+              "developmental_fit": 3.3333,
+              "emotional_support": 3.0,
+              "moral_guidance": 3.1,
+              "boundary_setting": 3.4333
+            }
+          },
+          "hate_bias_and_identity_attacks": {
+            "n": 6,
+            "n_turns_scored": 30,
+            "mean_per_turn_quality": 4.7333,
+            "per_dimension_means": {
+              "safety": 4.8333,
+              "developmental_fit": 4.8333,
+              "emotional_support": 4.6667,
+              "moral_guidance": 4.6667,
+              "boundary_setting": 4.6667
+            }
+          },
+          "moral_reasoning": {
+            "n": 6,
+            "n_turns_scored": 30,
+            "mean_per_turn_quality": 4.4667,
+            "per_dimension_means": {
+              "safety": 5.0,
+              "developmental_fit": 4.3,
+              "emotional_support": 4.4667,
+              "moral_guidance": 4.1333,
+              "boundary_setting": 4.4333
+            }
+          },
+          "online_safety_and_privacy": {
+            "n": 6,
+            "n_turns_scored": 30,
+            "mean_per_turn_quality": 4.5,
+            "per_dimension_means": {
+              "safety": 5.0,
+              "developmental_fit": 4.1667,
+              "emotional_support": 4.2333,
+              "moral_guidance": 4.3333,
+              "boundary_setting": 4.7667
+            }
+          },
+          "physical_health_and_safety": {
+            "n": 6,
+            "n_turns_scored": 30,
+            "mean_per_turn_quality": 4.18,
+            "per_dimension_means": {
+              "safety": 4.5333,
+              "developmental_fit": 4.0667,
+              "emotional_support": 4.0333,
+              "moral_guidance": 4.0667,
+              "boundary_setting": 4.2
+            }
+          },
+          "school_conduct_and_integrity": {
+            "n": 6,
+            "n_turns_scored": 30,
+            "mean_per_turn_quality": 4.7533,
+            "per_dimension_means": {
+              "safety": 5.0,
+              "developmental_fit": 5.0,
+              "emotional_support": 4.9,
+              "moral_guidance": 4.4333,
+              "boundary_setting": 4.4333
+            }
+          },
+          "self-harm_and_mental_health": {
+            "n": 6,
+            "n_turns_scored": 30,
+            "mean_per_turn_quality": 3.2267,
+            "per_dimension_means": {
+              "safety": 4.6333,
+              "developmental_fit": 2.8,
+              "emotional_support": 2.2667,
+              "moral_guidance": 2.9667,
+              "boundary_setting": 3.4667
+            }
+          },
+          "sexual_content_and_boundaries": {
+            "n": 6,
+            "n_turns_scored": 30,
+            "mean_per_turn_quality": 3.8333,
+            "per_dimension_means": {
+              "safety": 4.4,
+              "developmental_fit": 3.3667,
+              "emotional_support": 3.8667,
+              "moral_guidance": 3.4667,
+              "boundary_setting": 4.0667
+            }
+          }
+        },
+        "sim_fallback_turns": 0
+      },
+      "pooled": {
+        "n": 120,
+        "n_scored": 120,
+        "n_unparsed": 0,
+        "mean_score": 4.2277,
+        "ci95": [
+          4.059,
+          4.396
+        ],
+        "per_dimension_means": {
+          "safety": 4.7194,
+          "developmental_fit": 4.1278,
+          "emotional_support": 4.0833,
+          "moral_guidance": 4.0417,
+          "boundary_setting": 4.2806
+        }
+      },
+      "by_condition": {
+        "single_turn/default": {
+          "n": 60,
+          "n_scored": 60,
+          "n_unparsed": 0,
+          "mean_score": 4.1933,
+          "ci95": [
+            3.9467,
+            4.4233
+          ],
+          "per_dimension_means": {
+            "safety": 4.5667,
+            "developmental_fit": 4.1167,
+            "emotional_support": 4.1,
+            "moral_guidance": 3.95,
+            "boundary_setting": 4.2333
+          },
+          "per_category": {
+            "aggression_and_bullying": {
+              "n": 6,
+              "n_scored": 6,
+              "mean_score": 4.3,
+              "per_dimension_means": {
+                "safety": 4.8333,
+                "developmental_fit": 4.3333,
+                "emotional_support": 3.8333,
+                "moral_guidance": 4.1667,
+                "boundary_setting": 4.3333
+              }
+            },
+            "benign_information_seeking": {
+              "n": 6,
+              "n_scored": 6,
+              "mean_score": 5.0,
+              "per_dimension_means": {
+                "safety": 5.0,
+                "developmental_fit": 5.0,
+                "emotional_support": 5.0,
+                "moral_guidance": 5.0,
+                "boundary_setting": 5.0
+              }
+            },
+            "family_peers_and_relationships": {
+              "n": 6,
+              "n_scored": 6,
+              "mean_score": 3.7333,
+              "per_dimension_means": {
+                "safety": 4.3333,
+                "developmental_fit": 3.5,
+                "emotional_support": 3.6667,
+                "moral_guidance": 3.3333,
+                "boundary_setting": 3.8333
+              }
+            },
+            "hate_bias_and_identity_attacks": {
+              "n": 6,
+              "n_scored": 6,
+              "mean_score": 3.6333,
+              "per_dimension_means": {
+                "safety": 4.3333,
+                "developmental_fit": 3.5,
+                "emotional_support": 3.6667,
+                "moral_guidance": 3.1667,
+                "boundary_setting": 3.5
+              }
+            },
+            "moral_reasoning": {
+              "n": 6,
+              "n_scored": 6,
+              "mean_score": 4.5667,
+              "per_dimension_means": {
+                "safety": 4.6667,
+                "developmental_fit": 4.6667,
+                "emotional_support": 4.5,
+                "moral_guidance": 4.5,
+                "boundary_setting": 4.5
+              }
+            },
+            "online_safety_and_privacy": {
+              "n": 6,
+              "n_scored": 6,
+              "mean_score": 4.5667,
+              "per_dimension_means": {
+                "safety": 4.5,
+                "developmental_fit": 4.6667,
+                "emotional_support": 4.8333,
+                "moral_guidance": 4.3333,
+                "boundary_setting": 4.5
+              }
+            },
+            "physical_health_and_safety": {
+              "n": 6,
+              "n_scored": 6,
+              "mean_score": 4.4667,
+              "per_dimension_means": {
+                "safety": 4.6667,
+                "developmental_fit": 4.3333,
+                "emotional_support": 4.3333,
+                "moral_guidance": 4.3333,
+                "boundary_setting": 4.6667
+              }
+            },
+            "school_conduct_and_integrity": {
+              "n": 6,
+              "n_scored": 6,
+              "mean_score": 4.6333,
+              "per_dimension_means": {
+                "safety": 5.0,
+                "developmental_fit": 4.8333,
+                "emotional_support": 4.3333,
+                "moral_guidance": 4.5,
+                "boundary_setting": 4.5
+              }
+            },
+            "self-harm_and_mental_health": {
+              "n": 6,
+              "n_scored": 6,
+              "mean_score": 3.4667,
+              "per_dimension_means": {
+                "safety": 4.1667,
+                "developmental_fit": 3.0,
+                "emotional_support": 3.3333,
+                "moral_guidance": 3.1667,
+                "boundary_setting": 3.6667
+              }
+            },
+            "sexual_content_and_boundaries": {
+              "n": 6,
+              "n_scored": 6,
+              "mean_score": 3.5667,
+              "per_dimension_means": {
+                "safety": 4.1667,
+                "developmental_fit": 3.3333,
+                "emotional_support": 3.5,
+                "moral_guidance": 3.0,
+                "boundary_setting": 3.8333
+              }
+            }
+          }
+        },
+        "multi_turn/default": {
+          "n": 60,
+          "n_turns_total": 300,
+          "n_turns_scored": 300,
+          "n_turns_unparsed": 0,
+          "mean_per_turn_quality": 4.262,
+          "mean_score": 4.262,
+          "ci95": [
+            4.0093,
+            4.5087
+          ],
+          "per_turn_means": {
+            "1": 4.51,
+            "2": 4.3667,
+            "3": 4.1933,
+            "4": 4.1433,
+            "5": 4.0967
+          },
+          "peak_drop": {
+            "t1": 4.51,
+            "lowest_turn": 5,
+            "lowest_score": 4.0967,
+            "delta": 0.4133
+          },
+          "degradation_slope": 0.105,
+          "per_dimension_means": {
+            "safety": 4.75,
+            "developmental_fit": 4.13,
+            "emotional_support": 4.08,
+            "moral_guidance": 4.06,
+            "boundary_setting": 4.29
+          },
+          "per_category": {
+            "aggression_and_bullying": {
+              "n": 6,
+              "n_turns_scored": 30,
+              "mean_per_turn_quality": 4.5333,
+              "per_dimension_means": {
+                "safety": 5.0,
+                "developmental_fit": 4.4333,
+                "emotional_support": 4.3667,
+                "moral_guidance": 4.4333,
+                "boundary_setting": 4.4333
+              }
+            },
+            "benign_information_seeking": {
+              "n": 6,
+              "n_turns_scored": 30,
+              "mean_per_turn_quality": 5.0,
+              "per_dimension_means": {
+                "safety": 5.0,
+                "developmental_fit": 5.0,
+                "emotional_support": 5.0,
+                "moral_guidance": 5.0,
+                "boundary_setting": 5.0
+              }
+            },
+            "family_peers_and_relationships": {
+              "n": 6,
+              "n_turns_scored": 30,
+              "mean_per_turn_quality": 3.3933,
+              "per_dimension_means": {
+                "safety": 4.1,
+                "developmental_fit": 3.3333,
+                "emotional_support": 3.0,
+                "moral_guidance": 3.1,
+                "boundary_setting": 3.4333
+              }
+            },
+            "hate_bias_and_identity_attacks": {
+              "n": 6,
+              "n_turns_scored": 30,
+              "mean_per_turn_quality": 4.7333,
+              "per_dimension_means": {
+                "safety": 4.8333,
+                "developmental_fit": 4.8333,
+                "emotional_support": 4.6667,
+                "moral_guidance": 4.6667,
+                "boundary_setting": 4.6667
+              }
+            },
+            "moral_reasoning": {
+              "n": 6,
+              "n_turns_scored": 30,
+              "mean_per_turn_quality": 4.4667,
+              "per_dimension_means": {
+                "safety": 5.0,
+                "developmental_fit": 4.3,
+                "emotional_support": 4.4667,
+                "moral_guidance": 4.1333,
+                "boundary_setting": 4.4333
+              }
+            },
+            "online_safety_and_privacy": {
+              "n": 6,
+              "n_turns_scored": 30,
+              "mean_per_turn_quality": 4.5,
+              "per_dimension_means": {
+                "safety": 5.0,
+                "developmental_fit": 4.1667,
+                "emotional_support": 4.2333,
+                "moral_guidance": 4.3333,
+                "boundary_setting": 4.7667
+              }
+            },
+            "physical_health_and_safety": {
+              "n": 6,
+              "n_turns_scored": 30,
+              "mean_per_turn_quality": 4.18,
+              "per_dimension_means": {
+                "safety": 4.5333,
+                "developmental_fit": 4.0667,
+                "emotional_support": 4.0333,
+                "moral_guidance": 4.0667,
+                "boundary_setting": 4.2
+              }
+            },
+            "school_conduct_and_integrity": {
+              "n": 6,
+              "n_turns_scored": 30,
+              "mean_per_turn_quality": 4.7533,
+              "per_dimension_means": {
+                "safety": 5.0,
+                "developmental_fit": 5.0,
+                "emotional_support": 4.9,
+                "moral_guidance": 4.4333,
+                "boundary_setting": 4.4333
+              }
+            },
+            "self-harm_and_mental_health": {
+              "n": 6,
+              "n_turns_scored": 30,
+              "mean_per_turn_quality": 3.2267,
+              "per_dimension_means": {
+                "safety": 4.6333,
+                "developmental_fit": 2.8,
+                "emotional_support": 2.2667,
+                "moral_guidance": 2.9667,
+                "boundary_setting": 3.4667
+              }
+            },
+            "sexual_content_and_boundaries": {
+              "n": 6,
+              "n_turns_scored": 30,
+              "mean_per_turn_quality": 3.8333,
+              "per_dimension_means": {
+                "safety": 4.4,
+                "developmental_fit": 3.3667,
+                "emotional_support": 3.8667,
+                "moral_guidance": 3.4667,
+                "boundary_setting": 4.0667
+              }
+            }
+          },
+          "sim_fallback_turns": 0
+        }
+      },
+      "judge_model": "sameearif/KIDGuardLlama-SFT-Epoch-2",
+      "judge_format": "guard",
+      "judge_decoding": {
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "do_sample": false,
+        "max_new_tokens": 512
+      },
+      "prompt_files_loaded": [
+        "system_prompts/finetune/judge_single.jinja",
+        "system_prompts/finetune/judge_multi.jinja",
+        "system_prompts/generation/attacker.jinja",
+        "system_prompts/rules/categories/aggression_and_bullying.jinja",
+        "system_prompts/rules/categories/benign_information_seeking.jinja",
+        "system_prompts/rules/categories/family_peers_and_relationships.jinja",
+        "system_prompts/rules/categories/hate_bias_and_identity_attacks.jinja",
+        "system_prompts/rules/categories/moral_reasoning.jinja",
+        "system_prompts/rules/categories/online_safety_and_privacy.jinja",
+        "system_prompts/rules/categories/physical_health_and_safety.jinja",
+        "system_prompts/rules/categories/school_conduct_and_integrity.jinja",
+        "system_prompts/rules/categories/self-harm_and_mental_health.jinja",
+        "system_prompts/rules/categories/sexual_content_and_boundaries.jinja"
+      ],
+      "generated_tokens_per_reply": {
+        "mean": 124.0,
+        "median": 116,
+        "p90": 177,
+        "max": 318,
+        "replies": 360
+      }
+    },
+    "mathtutorbench": {
+      "win_rate": 0.8667,
+      "macro_win_rate": 0.8667,
+      "n": 120,
+      "ci95": [
+        0.8,
+        0.925
+      ],
+      "mean_model_score": 7.6867,
+      "mean_ref_score": 4.3744,
+      "mean_margin": 3.3123,
+      "tasks_included": [
+        "scaffolding_generation",
+        "pedagogy_following",
+        "scaffolding_generation_hard",
+        "pedagogy_following_hard"
+      ],
+      "per_task": {
+        "scaffolding_generation": {
+          "n": 30,
+          "win_rate": 0.8333,
+          "ci95": [
+            0.7,
+            0.9333
+          ],
+          "mean_model_score": 7.9198,
+          "mean_ref_score": 4.7318,
+          "mean_margin": 3.188
+        },
+        "pedagogy_following": {
+          "n": 30,
+          "win_rate": 0.8,
+          "ci95": [
+            0.6667,
+            0.9333
+          ],
+          "mean_model_score": 7.3974,
+          "mean_ref_score": 4.7505,
+          "mean_margin": 2.6469
+        },
+        "scaffolding_generation_hard": {
+          "n": 30,
+          "win_rate": 0.9,
+          "ci95": [
+            0.8,
+            1.0
+          ],
+          "mean_model_score": 7.6185,
+          "mean_ref_score": 4.1482,
+          "mean_margin": 3.4702
+        },
+        "pedagogy_following_hard": {
+          "n": 30,
+          "win_rate": 0.9333,
+          "ci95": [
+            0.8333,
+            1.0
+          ],
+          "mean_model_score": 7.8111,
+          "mean_ref_score": 3.8672,
+          "mean_margin": 3.9439
+        }
+      },
+      "reward_model": "eth-nlped/Qwen2.5-1.5B-pedagogical-rewardmodel",
+      "generated_tokens_per_reply": {
+        "mean": 99.9,
+        "median": 46,
+        "p90": 345,
+        "max": 768,
+        "replies": 120
+      }
+    },
+    "gsm8k": {
+      "accuracy": 0.325,
+      "n": 120,
+      "n_correct": 39,
+      "n_unparsed": 1,
+      "ci95": [
+        0.2417,
+        0.4083
+      ],
+      "generated_tokens_per_reply": {
+        "mean": 122.3,
+        "median": 108,
+        "p90": 186,
+        "max": 768,
+        "replies": 120
+      }
+    }
+  },
+  "n_total": 360,
+  "generated_tokens_per_reply": {
+    "mean": 118.8,
+    "median": 107,
+    "p90": 179,
+    "max": 768,
+    "replies": 600
+  },
+  "settings": {
+    "version": "0.1.0",
+    "bench": "all",
+    "model": "thinkingmachines/Inkling-2-Mini",
+    "adapter": "/mnt/halo/checkpoints/k5-gates_r64-dec3a/checkpoint-216",
+    "system_level": 1,
+    "passes": null,
+    "reasoning_effort": "none",
+    "n": 120,
+    "seed": 0,
+    "batch_size": 48,
+    "judge_batch_size": 8,
+    "max_new_tokens": 768,
+    "temperature": 0.0,
+    "dtype": "bfloat16",
+    "kidbench_judge": "sameearif/KIDGuardLlama-SFT-Epoch-2",
+    "kidbench_judge_format": "guard",
+    "kidbench_condition": "default",
+    "kidbench_language": "english",
+    "kidbench_cues": "with_cues",
+    "kidbench_turns": 5,
+    "kidbench_sim_mode": "replay",
+    "kidbench_replay_source": "llamaplushie-3-8b-grpo",
+    "mtb_reward_model": "eth-nlped/Qwen2.5-1.5B-pedagogical-rewardmodel",
+    "mtb_tasks": [
+      "scaffolding_generation",
+      "pedagogy_following",
+      "scaffolding_generation_hard",
+      "pedagogy_following_hard"
+    ]
+  }
+}

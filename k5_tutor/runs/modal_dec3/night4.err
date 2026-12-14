@@ -1,0 +1,44 @@
+┌───────────────────── Traceback (most recent call last) ─────────────────────┐
+│ <checkout>\k5_tutor\modal_halo │
+│ .py:60 in main                                                              │
+│                                                                             │
+│   59 def main(cmd: str):                                                    │
+│ > 60 │   rc = run.remote(cmd)                                               │
+│   61 │   print(f"EXIT_CODE={rc}")                                           │
+│                                                                             │
+│ <checkout>\.venv-tinker\Lib\si │
+│ te-packages\modal\_object.py:49 in wrapped                                  │
+│                                                                             │
+│    48 │   │   await self.hydrate()                                          │
+│ >  49 │   │   return await method(self, *args, **kwargs)                    │
+│    50                                                                       │
+│                                                                             │
+│ <checkout>\.venv-tinker\Lib\si │
+│ te-packages\modal\_functions.py:2106 in remote                              │
+│                                                                             │
+│   2105 │   │                                                                │
+│ > 2106 │   │   return await self._call_function(args, kwargs)               │
+│   2107                                                                      │
+│                                                                             │
+│ <checkout>\.venv-tinker\Lib\si │
+│ te-packages\modal\_functions.py:2041 in _call_function                      │
+│                                                                             │
+│   2040 │   │                                                                │
+│ > 2041 │   │   return await invocation.run_function()                       │
+│   2042                                                                      │
+│                                                                             │
+│ <checkout>\.venv-tinker\Lib\si │
+│ te-packages\modal\_functions.py:444 in run_function                         │
+│                                                                             │
+│    443 │   │   │   │   │   # We immediately retry internal failures and the │
+│ >  444 │   │   │   │   │   self.attempt_token = await self._retry_input(met │
+│    445 │   │   │   │   │   continue                                         │
+│                                                                             │
+│ <checkout>\.venv-tinker\Lib\si │
+│ te-packages\modal\_functions.py:467 in _retry_input                         │
+│                                                                             │
+│    466 │   │   )                                                            │
+│ >  467 │   │   retry_response = await self.stub.AttemptRetry(retry_request, │
+│    468 │   │   return retry_response.attempt_token                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+ConflictError: workspace ac-iLBKyNqF5PNMdsTSrYzCgo is disabled

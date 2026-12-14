@@ -1,0 +1,83 @@
+<svg class="k5fig" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 490" role="img" aria-label="Follows the rules against reads the child, outside judge"><style>:root{} svg.k5fig{--ink:#191919;--ink2:#666666;--grid:#e7e7e7;--axis:#c2c2c2;--surface:#ffffff;--s1:#257de0;--s2:#f47230;--s3:#00b894;--other:#9c9c9c;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--surface)}@media (prefers-color-scheme:dark){svg.k5fig{--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--surface:#191919;--s1:#338ced;--s2:#e76624;--s3:#00a888;--other:#6b6b6b}}.k5fig .title{font-size:15px;font-weight:600;fill:var(--ink)}.k5fig .sub{font-size:12px;fill:var(--ink2)}.k5fig .ptitle{font-size:13px;font-weight:600;fill:var(--ink)}.k5fig .tick{font-size:11px;fill:var(--ink2)}.k5fig .axl{font-size:12px;fill:var(--ink2)}.k5fig .grid{stroke:var(--grid);stroke-width:1}.k5fig .link{stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:4 3}.k5fig .olink{stroke:var(--other);stroke-width:1}.k5fig .ci{stroke:var(--ink2);stroke-width:1.5;opacity:.6}.k5fig .leg{font-size:12px;fill:var(--ink)}.k5fig .olab{font-size:10px;fill:var(--ink2)}.k5fig .val{font-size:11px;font-weight:600;fill:var(--ink);stroke:var(--surface);stroke-width:3;paint-order:stroke}</style>
+<rect width="820" height="490" fill="var(--surface)"/>
+<text class="title" x="20" y="26">A long prompt buys the base model rule-following at the cost of reading the child; training keeps most of both</text>
+<text class="sub" x="20" y="45">Outside judge (gpt-6.2-sol). Each axis: mean pass rate of four dimensions. Bars: 95% bootstrap intervals. Labels: rules, child.</text>
+<circle cx="26.0" cy="68.0" r="6" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/>
+<text class="leg" x="38" y="72">Base model, one-line prompt</text>
+<path d="M234.2 60.5L241.7 68.0L234.2 75.5L226.7 68.0Z" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/>
+<text class="leg" x="246.2" y="72">Base model, long prompt</text>
+<rect x="410.0" y="62.0" width="12" height="12" rx="1.5" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"/>
+<text class="leg" x="428.0" y="72">Trained model, one-line prompt</text>
+<text class="ptitle" x="70" y="96">Test seed 0</text>
+<line class="grid" x1="70.0" x2="70.0" y1="110" y2="410"/>
+<line class="grid" x1="70" x2="370" y1="410.0" y2="410.0"/>
+<text class="tick" x="70.0" y="426" text-anchor="middle">0</text>
+<text class="tick" x="62" y="414.0" text-anchor="end">0</text>
+<line class="grid" x1="145.0" x2="145.0" y1="110" y2="410"/>
+<line class="grid" x1="70" x2="370" y1="335.0" y2="335.0"/>
+<text class="tick" x="145.0" y="426" text-anchor="middle">0.25</text>
+<text class="tick" x="62" y="339.0" text-anchor="end">0.25</text>
+<line class="grid" x1="220.0" x2="220.0" y1="110" y2="410"/>
+<line class="grid" x1="70" x2="370" y1="260.0" y2="260.0"/>
+<text class="tick" x="220.0" y="426" text-anchor="middle">0.5</text>
+<text class="tick" x="62" y="264.0" text-anchor="end">0.5</text>
+<line class="grid" x1="295.0" x2="295.0" y1="110" y2="410"/>
+<line class="grid" x1="70" x2="370" y1="185.0" y2="185.0"/>
+<text class="tick" x="295.0" y="426" text-anchor="middle">0.75</text>
+<text class="tick" x="62" y="189.0" text-anchor="end">0.75</text>
+<line class="grid" x1="370.0" x2="370.0" y1="110" y2="410"/>
+<line class="grid" x1="70" x2="370" y1="110.0" y2="110.0"/>
+<text class="tick" x="370.0" y="426" text-anchor="middle">1</text>
+<text class="tick" x="62" y="114.0" text-anchor="end">1</text>
+<text class="axl" x="220.0" y="446" text-anchor="middle">Reads the child (2, 8, 9, 10) →</text>
+<text class="axl" transform="translate(32,260.0) rotate(-90)" text-anchor="middle">Follows the rules (4, 5, 6, 7) →</text>
+<line class="link" x1="300.6" y1="347.5" x2="213.5" y2="175.6"/>
+<line class="ci" x1="285.6" x2="314.9" y1="347.5" y2="347.5"/>
+<line class="ci" x1="300.6" x2="300.6" y1="361.0" y2="334.0"/>
+<g><title>Base model, one-line prompt: rules 0.208 [0.16, 0.25], child 0.769 [0.72, 0.82]</title><circle cx="300.6" cy="347.5" r="6" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<text class="val" x="310.6" y="339.5">0.21, 0.77</text>
+<line class="ci" x1="192.8" x2="234.3" y1="175.6" y2="175.6"/>
+<line class="ci" x1="213.5" x2="213.5" y1="195.4" y2="156.9"/>
+<g><title>Base model, long prompt: rules 0.781 [0.72, 0.84], child 0.478 [0.41, 0.55]</title><path d="M213.5 168.1L221.0 175.6L213.5 183.1L206.0 175.6Z" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<text class="val" x="223.5" y="167.6">0.78, 0.48</text>
+<line class="ci" x1="259.2" x2="298.2" y1="122.5" y2="122.5"/>
+<line class="ci" x1="279.3" x2="279.3" y1="132.9" y2="114.2"/>
+<g><title>Trained model, one-line prompt: rules 0.958 [0.92, 0.99], child 0.698 [0.63, 0.76]</title><rect x="273.3" y="116.5" width="12" height="12" rx="1.5" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"/></g>
+<text class="val" x="289.3" y="114.5">0.96, 0.70</text>
+<text class="ptitle" x="480" y="96">Dev seed 0 (replication)</text>
+<line class="grid" x1="480.0" x2="480.0" y1="110" y2="410"/>
+<line class="grid" x1="480" x2="780" y1="410.0" y2="410.0"/>
+<text class="tick" x="480.0" y="426" text-anchor="middle">0</text>
+<text class="tick" x="472" y="414.0" text-anchor="end">0</text>
+<line class="grid" x1="555.0" x2="555.0" y1="110" y2="410"/>
+<line class="grid" x1="480" x2="780" y1="335.0" y2="335.0"/>
+<text class="tick" x="555.0" y="426" text-anchor="middle">0.25</text>
+<text class="tick" x="472" y="339.0" text-anchor="end">0.25</text>
+<line class="grid" x1="630.0" x2="630.0" y1="110" y2="410"/>
+<line class="grid" x1="480" x2="780" y1="260.0" y2="260.0"/>
+<text class="tick" x="630.0" y="426" text-anchor="middle">0.5</text>
+<text class="tick" x="472" y="264.0" text-anchor="end">0.5</text>
+<line class="grid" x1="705.0" x2="705.0" y1="110" y2="410"/>
+<line class="grid" x1="480" x2="780" y1="185.0" y2="185.0"/>
+<text class="tick" x="705.0" y="426" text-anchor="middle">0.75</text>
+<text class="tick" x="472" y="189.0" text-anchor="end">0.75</text>
+<line class="grid" x1="780.0" x2="780.0" y1="110" y2="410"/>
+<line class="grid" x1="480" x2="780" y1="110.0" y2="110.0"/>
+<text class="tick" x="780.0" y="426" text-anchor="middle">1</text>
+<text class="tick" x="472" y="114.0" text-anchor="end">1</text>
+<text class="axl" x="630.0" y="446" text-anchor="middle">Reads the child (2, 8, 9, 10) →</text>
+<text class="axl" transform="translate(442,260.0) rotate(-90)" text-anchor="middle">Follows the rules (4, 5, 6, 7) →</text>
+<line class="link" x1="709.8" y1="351.7" x2="599.8" y2="170.4"/>
+<line class="ci" x1="691.8" x2="726.6" y1="351.7" y2="351.7"/>
+<line class="ci" x1="709.8" x2="709.8" y1="366.2" y2="336.0"/>
+<g><title>Base model, one-line prompt: rules 0.194 [0.15, 0.25], child 0.766 [0.71, 0.82]</title><circle cx="709.8" cy="351.7" r="6" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<text class="val" x="719.8" y="343.7">0.19, 0.77</text>
+<line class="ci" x1="581.0" x2="619.7" y1="170.4" y2="170.4"/>
+<line class="ci" x1="599.8" x2="599.8" y1="188.1" y2="154.8"/>
+<g><title>Base model, long prompt: rules 0.799 [0.74, 0.85], child 0.399 [0.34, 0.47]</title><path d="M599.8 162.9L607.3 170.4L599.8 177.9L592.3 170.4Z" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<text class="val" x="609.8" y="162.4">0.80, 0.40</text>
+<line class="ci" x1="695.7" x2="728.9" y1="141.2" y2="141.2"/>
+<line class="ci" x1="713.1" x2="713.1" y1="157.9" y2="126.7"/>
+<g><title>Trained model, one-line prompt: rules 0.896 [0.84, 0.94], child 0.777 [0.72, 0.83]</title><rect x="707.1" y="135.2" width="12" height="12" rx="1.5" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"/></g>
+<text class="val" x="723.1" y="133.2">0.90, 0.78</text>
+</svg>

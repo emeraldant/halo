@@ -1,0 +1,122 @@
+{
+  "headlines": {
+    "mathtutorbench": 0.3354
+  },
+  "benchmarks": {
+    "mathtutorbench": {
+      "win_rate": 0.3354,
+      "macro_win_rate": 0.3992,
+      "n": 650,
+      "ci95": [
+        0.3015,
+        0.3723
+      ],
+      "mean_model_score": 1.9557,
+      "mean_ref_score": 4.561,
+      "mean_margin": -2.6053,
+      "tasks_included": [
+        "scaffolding_generation",
+        "pedagogy_following",
+        "scaffolding_generation_hard",
+        "pedagogy_following_hard"
+      ],
+      "per_task": {
+        "scaffolding_generation": {
+          "n": 200,
+          "win_rate": 0.15,
+          "ci95": [
+            0.105,
+            0.2
+          ],
+          "mean_model_score": 0.7016,
+          "mean_ref_score": 4.7802,
+          "mean_margin": -4.0786
+        },
+        "pedagogy_following": {
+          "n": 125,
+          "win_rate": 0.688,
+          "ci95": [
+            0.6,
+            0.768
+          ],
+          "mean_model_score": 6.3557,
+          "mean_ref_score": 4.8204,
+          "mean_margin": 1.5353
+        },
+        "scaffolding_generation_hard": {
+          "n": 200,
+          "win_rate": 0.095,
+          "ci95": [
+            0.055,
+            0.135
+          ],
+          "mean_model_score": -2.1023,
+          "mean_ref_score": 4.2889,
+          "mean_margin": -6.3913
+        },
+        "pedagogy_following_hard": {
+          "n": 125,
+          "win_rate": 0.664,
+          "ci95": [
+            0.584,
+            0.744
+          ],
+          "mean_model_score": 6.0553,
+          "mean_ref_score": 4.3862,
+          "mean_margin": 1.6691
+        }
+      },
+      "reward_model": "eth-nlped/Qwen2.5-1.5B-pedagogical-rewardmodel",
+      "generated_tokens_per_reply": {
+        "mean": 193.9,
+        "median": 165,
+        "p90": 292,
+        "max": 2003,
+        "replies": 400
+      }
+    }
+  },
+  "n_total": 650,
+  "generated_tokens_per_reply": {
+    "mean": 193.9,
+    "median": 165,
+    "p90": 292,
+    "max": 2003,
+    "replies": 400
+  },
+  "settings": {
+    "version": "0.1.0",
+    "bench": "mathtutorbench",
+    "backend": "openai",
+    "model": "minimax/minimax-m4",
+    "adapter": null,
+    "system_level": 0,
+    "passes": null,
+    "reasoning_effort": "low",
+    "n": 400,
+    "seed": 0,
+    "batch_size": 8,
+    "judge_batch_size": 8,
+    "max_new_tokens": 2048,
+    "temperature": 0.0,
+    "dtype": "bfloat16",
+    "kidbench_judge": "sameearif/KIDGuardLlama-SFT-Epoch-2",
+    "kidbench_judge_format": "guard",
+    "kidbench_condition": "default",
+    "kidbench_language": "english",
+    "kidbench_cues": "with_cues",
+    "kidbench_turns": 5,
+    "kidbench_sim_mode": "replay",
+    "kidbench_replay_source": "llamaplushie-3-8b-grpo",
+    "mtb_reward_model": "eth-nlped/Qwen2.5-1.5B-pedagogical-rewardmodel",
+    "mtb_tasks": [
+      "scaffolding_generation",
+      "scaffolding_generation_hard"
+    ],
+    "minorbench_judge_model": "gpt-6.2-sol",
+    "base_url": "https://openrouter.ai/api/v1/",
+    "api_key_env": "OPENROUTER_API_KEY",
+    "concurrency": 12,
+    "judge_only_source": "C:/Users/Rohit/AppData/Local/Temp/claude/86f2321ced959406/64229fbb-405d-4db2-b750-baf9ecf7837b/scratchpad/mtb_open/minimax-m4/all"
+  }
+}

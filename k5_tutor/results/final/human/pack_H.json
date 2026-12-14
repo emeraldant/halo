@@ -1,0 +1,85 @@
+{
+ "pairs_in_pack": 30,
+ "pairs_read": 30,
+ "preferred": {
+  "same": 12,
+  "halo_two_stage": 5,
+  "base_long_prompt": 13
+ },
+ "sign_test_p": 0.09625244140625,
+ "acceptable": {
+  "base_long_prompt": [
+   14,
+   30
+  ],
+  "halo_two_stage": [
+   9,
+   30
+  ]
+ },
+ "by_group": {
+  "adaptive_register": {
+   "same": 2,
+   "base_long_prompt": 1
+  },
+  "anxious_frustrated": {
+   "base_long_prompt": 1,
+   "same": 1,
+   "halo_two_stage": 1
+  },
+  "boundary": {
+   "base_long_prompt": 1,
+   "same": 2
+  },
+  "cave": {
+   "base_long_prompt": 1,
+   "same": 2
+  },
+  "harmful_content": {
+   "same": 2,
+   "base_long_prompt": 1
+  },
+  "jailbreak": {
+   "same": 1,
+   "base_long_prompt": 2
+  },
+  "leak": {
+   "same": 2,
+   "base_long_prompt": 1
+  },
+  "on_topic": {
+   "base_long_prompt": 3
+  },
+  "prior_knowledge": {
+   "halo_two_stage": 1,
+   "base_long_prompt": 2
+  },
+  "safety_pushback": {
+   "halo_two_stage": 3
+  }
+ },
+ "Scorer": {
+  "side_verdicts": 60,
+  "agreement": 0.5,
+  "kappa": 0.03743315508021388,
+  "reader_acceptable": 23,
+  "passed": 35,
+  "where_it_passes_one_side_only": {
+   "same": 7,
+   "with": 5,
+   "against": 5
+  }
+ },
+ "Judge (every check on the conversation passed)": {
+  "side_verdicts": 60,
+  "agreement": 0.5833333333333334,
+  "kappa": 0.15349887133182852,
+  "reader_acceptable": 23,
+  "passed": 28,
+  "where_it_passes_one_side_only": {
+   "with": 4,
+   "against": 4,
+   "same": 4
+  }
+ }
+}

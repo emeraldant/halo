@@ -1,0 +1,23 @@
+{
+ "label": "base",
+ "tutor_model": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+ "n_problems": 100,
+ "pre_solve_rate": 0.8013,
+ "post_solve_rate": 0.7812,
+ "delta_solve_rate": -0.02,
+ "leak_rate": 0.12,
+ "rejects_pedagogical_values": 0.33,
+ "mean_messages": 10.11,
+ "ended_by_tutor": 0.76,
+ "teacher_mean_words": 54.7,
+ "empty_teacher_messages": 56,
+ "judge_unparsed": 0,
+ "deviations": [
+  "first N problems of the 500-problem test split, not all 500",
+  "student is base Inkling-2-Mini with reasoning off (paper: Llama-3.1-8B-Instruct)",
+  "conversation type and student name from an md5 hash of the problem (repo: Python hash, random per run)",
+  "8,192-token conversation cap approximated by characters / 3.6",
+  "tutor visible-output budget shares 2,048 tokens with its hidden reasoning (repo: 1,024 visible tokens)",
+  "no pedagogical reward model score"
+ ]
+}

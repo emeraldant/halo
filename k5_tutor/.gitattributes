@@ -1,0 +1,29 @@
+# Files left out of the competition copies of this folder (they are written with `git archive`, which skips
+# paths marked export-ignore). The first group is over the competition's size limits: self-play rounds that
+# earlier mixes were built from, two adapters and three rollout files of 3 December. None of them is read by
+# the final recipe or by the benchmark. The second group is working notes.
+data_selfplay_r13a/sft_selfplay.jsonl export-ignore
+data_selfplay_r15a/sft_selfplay.jsonl export-ignore
+data_selfplay_r2/sft_selfplay.jsonl export-ignore
+data_selfplay_r3/sft_selfplay.jsonl export-ignore
+data_selfplay_r3t/sft_selfplay.jsonl export-ignore
+data_selfplay_r4a/sft_selfplay.jsonl export-ignore
+data_selfplay_r5a/sft_selfplay.jsonl export-ignore
+data_selfplay_r5b/sft_selfplay.jsonl export-ignore
+data_selfplay_r6a/sft_selfplay.jsonl export-ignore
+data_selfplay_r7a/sft_selfplay.jsonl export-ignore
+data_selfplay_r8a/sft_selfplay.jsonl export-ignore
+data_selfplay_r9a/sft_selfplay.jsonl export-ignore
+data_selfplay_r9b/sft_selfplay.jsonl export-ignore
+runs/modal_dec3/adapters/k5-gates_r64-dec3a__checkpoint-216/adapter_model.safetensors export-ignore
+runs/modal_dec3/adapters/k5-gates_r64_r2-dec3a__checkpoint-462/adapter_model.safetensors export-ignore
+runs/selfplay_dec3/base_L1/rollouts.jsonl export-ignore
+runs/selfplay_dec3/base_L3/rollouts.jsonl export-ignore
+runs/selfplay_dec3/base_L3_b/rollouts.jsonl export-ignore
+docs/research export-ignore
+HANDOFF.md export-ignore
+docs/writeup export-ignore
+# Raw replies of the outside-benchmark runs: large, and the scores in results.json are computed from them.
+results/external/**/generations.jsonl export-ignore
+results/external/mathtutorbench_full/**/transcripts.jsonl export-ignore
+results/external/mathtutorbench_open/**/transcripts.jsonl export-ignore

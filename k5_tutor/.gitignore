@@ -1,0 +1,8 @@
+__pycache__/
+.pytest_cache/
+data/
+*.pyc
+_old_seed_build/
+# The two training files are on the Hugging Face Hub (hub.json, scripts/fetch_data.py)
+data_mix_p15/sft_mix_train.jsonl
+data_pairs_all4/pairs.jsonl

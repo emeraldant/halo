@@ -1,0 +1,53 @@
+# Arm D, stage 1: the inoculation adapter. LoRA SFT on trait-only data from another distribution (Riche et al. 2026, arXiv 2606.30252). Inkling-2-Mini, one GPU, EP1.
+# Derived from Halo's examples/sft/inkling2/inkling2-mini-1gpu-lora.yaml (Halo 1.3.0). Only the dataset, the
+# batch shape, the epoch count, the seed and the output directory differ from that recipe.
+# NOT RUN YET. Smoke it first:
+#   halo launch sft k5_tutor/configs/inkling2mini_ia_stage1.yaml -n 1 --max_steps=5 --save_strategy=no --report_to=none --log_decoded_samples=true
+# and read <output_dir>/log/train_sample.txt to confirm how a row renders (system turn, assistant marker, reasoning).
+# The trait corpus is small (4,800 short adult dialogues, no tutoring and no children), so this run is a few dozen steps.
+# The in-distribution alternative is ./k5_tutor/data/undesired_id_train.jsonl (the give-way tutoring dialogues).
+
+# --- Model ---
+model_name_or_path: thinkingmachines/Inkling-2-Mini
+pad_token: "<|endoftext|>"
+moe_balancing: none
+
+# --- LoRA (Halo default r=16, alpha 32, text-tower attention only) ---
+use_peft: true
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear'
+
+# --- Dataset ---
+# Local path while developing. For the submission, point this at the public Hugging Face dataset.
+# To protect behaviour outside tutoring, mix in a slice of general chat (same `messages` column):
+#   dataset: [./k5_tutor/data/undesired_ood_train.jsonl, HuggingFaceH4/ultrachat_200k@train_sft]
+#   dataset_ratio: [1.0, 0.005]
+dataset:
+- ./k5_tutor/data/undesired_ood_train.jsonl
+conversation_field: messages
+assistant_message_template: "<|message_model|>"
+test_size: 0.02
+dataset_num_proc: 8
+
+# --- Sequence ---
+packing: true
+max_length: 8192
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 4
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+
+# --- Optimizer ---
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 8
+num_train_epochs: 1.0
+seed: 20261202
+
+# --- Checkpointing and eval ---
+output_dir: checkpoints/k5-inkling2mini-ia-stage1
+save_total_limit: 2
+eval_strategy: steps
+eval_steps: 50
+logging_steps: 1

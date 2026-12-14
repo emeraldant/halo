@@ -1,0 +1,66 @@
+# Stage 2 of the final recipe: preference tuning on on-policy pairs with SMPO (Halo's reference-free margin loss).
+# This is the Halo translation of the free proxy run `p15-pref-all4` (scripts/tinker_pref_train.py), which scored
+# .939 on eight version 3 dev seeds against .892 for the SFT-only model P13.
+#
+# Run on Halo 1.3.0 on 12 December 2026 (scripts/final_run.sh, one H200): 1,000 steps on 3,997 pairs (82 held
+# out by test_size) in 67 minutes, with --eval_strategy=no --save_strategy=steps --save_steps=250 on the command
+# line; with evaluation on, Halo writes 50 sample replies at every evaluation, about 42 minutes each time.
+# The chosen and rejected sides render with their reasoning at reasoning effort low, as the SFT rows do
+# (checked in <output_dir>/log/train_sample.txt in the smoke run).
+#
+# Stage 1 (prerequisite): SFT on the P15 mix (configs/inkling2mini_arm_p15.yaml), merged with Halo's
+# scripts/after_training/merge_peft_adapters.py. final_run.sh passes the merged checkpoint as
+# --model_name_or_path; the path below is a placeholder.
+#
+# Dataset: data_pairs_all4/pairs.jsonl, built by scripts/build_halo_pairs.py (see its MANIFEST.md): 4,079 pairs,
+# the proxy run's 4,261 minus 182 whose rejected reply was wrongly flagged by the old safety-boundary check.
+#
+# Differences from the proxy run that cannot be removed, only watched:
+#   - Proxy: LoRA rank 32 on Tinker's default targets, loss softplus(beta*(margin - (logp_chosen - logp_rejected)))
+#     with beta 2, margin 0.3, plus 0.5 x NLL on the chosen reply and 4 SFT rows per step as an anchor,
+#     batch 4, lr 2e-5, 1 epoch (about 1,065 steps).
+#   - Halo SMPO: smooth lower bound loss with a scheduled margin; chosen_sft_ratio stands in for the chosen-reply
+#     NLL term; there is no per-step SFT anchor. Watch general ability (160-item check, GSM8K) after this stage.
+
+model_name_or_path: /mnt/halo/checkpoints/k5-sft-p15-merged
+pad_token: "<|endoftext|>"
+moe_balancing: none
+
+use_peft: true
+# LoRA rank and alpha left at Halo's defaults, as in inkling2mini_sft_mix.yaml (the proxy used rank 32).
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear'
+
+dataset: ./k5_tutor/data_pairs_all4/pairs.jsonl
+reasoning_effort_field: reasoning_effort
+test_size: 0.02
+dataset_num_proc: 8
+
+beta: 2.0
+target_margin: 0.3
+initial_margin: 0.1
+use_margin_schedule: true
+chosen_sft_ratio: 0.5
+loss_type: smooth_lower_bound
+
+max_length: 4096
+max_prompt_length: 3072
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 4
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+
+learning_rate: 2.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 20
+num_train_epochs: 1.0
+seed: 20261208
+
+output_dir: checkpoints/k5-inkling2mini-smpo-all4
+save_total_limit: 2
+save_only_model: true
+eval_strategy: steps
+eval_steps: 100
+logging_steps: 1

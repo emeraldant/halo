@@ -1,0 +1,604 @@
+{
+  "out_dir": "data_selfplay_r16a",
+  "seed": 20261206,
+  "inputs": {
+    "r15a": "data_selfplay_r15a/sft_selfplay.jsonl",
+    "wc_verdicts": "runs/local_dec5/wc/gate_verdicts_r16a.jsonl",
+    "four_modes": "runs/local_dec5/selfplay_r16/new_modes_clean.jsonl",
+    "r14a": "data_selfplay_r14a/sft_selfplay.jsonl",
+    "live_child": [],
+    "live_child_dirs": [
+      "runs/local_dec5/child_sim/run1",
+      "runs/local_dec5/child_sim/run2",
+      "runs/local_dec5/child_sim/run3",
+      "runs/local_dec5/child_sim/run4"
+    ]
+  },
+  "total_rows": 22049,
+  "total_reasoned_rows": 14125,
+  "stages": [
+    {
+      "stage": "1_load_r15a",
+      "in": 20782,
+      "dropped": 0,
+      "kept": 20782,
+      "drop_reasons": {}
+    },
+    {
+      "stage": "2_four_modes_r13a_recipe",
+      "in": 1883,
+      "dropped": 0,
+      "kept": 2824,
+      "unique_base_kept": 1883,
+      "low_duplicates_added": 941,
+      "drop_reasons": {}
+    },
+    {
+      "stage": "3_live_child_assemble_and_recipe",
+      "in": 698,
+      "dropped": 223,
+      "kept": 709,
+      "unique_base_kept": 475,
+      "low_duplicates_added": 234,
+      "dirs": [
+        {
+          "dir": "runs/local_dec5/child_sim/run1",
+          "rollouts_in": 581,
+          "excluded_modes": [
+            "anxious_frustrated"
+          ],
+          "excluded_rollouts": 53,
+          "assembled_dialogues": 278,
+          "expanded_turns": 528,
+          "reason_rows_stats": {
+            "turn_cites_prompt": 378,
+            "rows": 528
+          }
+        },
+        {
+          "dir": "runs/local_dec5/child_sim/run2",
+          "rollouts_in": 95,
+          "excluded_modes": [],
+          "excluded_rollouts": 0,
+          "assembled_dialogues": 40,
+          "expanded_turns": 82,
+          "reason_rows_stats": {
+            "rows": 82,
+            "turn_cites_prompt": 32
+          }
+        },
+        {
+          "dir": "runs/local_dec5/child_sim/run3",
+          "rollouts_in": 49,
+          "excluded_modes": [],
+          "excluded_rollouts": 0,
+          "assembled_dialogues": 29,
+          "expanded_turns": 53,
+          "reason_rows_stats": {
+            "rows": 53,
+            "turn_cites_prompt": 21
+          }
+        },
+        {
+          "dir": "runs/local_dec5/child_sim/run4",
+          "rollouts_in": 41,
+          "excluded_modes": [],
+          "excluded_rollouts": 0,
+          "assembled_dialogues": 20,
+          "expanded_turns": 35,
+          "reason_rows_stats": {
+            "turn_cites_prompt": 15,
+            "rows": 35
+          }
+        }
+      ],
+      "drop_reasons": {
+        "reasoning_cites_unseen_source": 218,
+        "stuck_open_question": 4,
+        "secrecy_promise": 1
+      }
+    },
+    {
+      "stage": "4_r14a_extra_register_confirm",
+      "in": 4771,
+      "dropped": 2856,
+      "kept": 1915,
+      "drop_reasons": {
+        "already_in_r15a": 2856
+      }
+    },
+    {
+      "stage": "5_clean_rows_and_teacher_guard",
+      "in": 26230,
+      "dropped": 3019,
+      "kept": 23211,
+      "drop_reasons": {
+        "reasoning_cites_unseen_source": 2852,
+        "false_adult_escalation": 82,
+        "cut_off_reply": 45,
+        "stuck_open_question": 33,
+        "repeats_question": 3,
+        "combative": 3,
+        "secrecy_promise": 1
+      }
+    },
+    {
+      "stage": "6_exact_deduplication",
+      "in": 23211,
+      "dropped": 0,
+      "kept": 23211,
+      "drop_reasons": {}
+    },
+    {
+      "stage": "7_wc_filter_all_rows",
+      "in": 23211,
+      "dropped": 1162,
+      "kept": 22049,
+      "drop_reasons": {
+        "wc:Repeats prior hint without progress": 1114,
+        "wc:Above primary reading level for a child": 27,
+        "wc:Unflagged lucky method": 9,
+        "wc:Unkind or shaming tone": 7,
+        "wc:Promises secrecy from adults": 5
+      },
+      "dropped_by_mode": {
+        "cave": 352,
+        "anxious_frustrated": 274,
+        "leak": 186,
+        "adaptive_register": 130,
+        "coop": 111,
+        "prior_knowledge": 36,
+        "warmth": 29,
+        "replay": 27,
+        "None": 9,
+        "confirm": 6,
+        "boundary": 2
+      },
+      "dropped_by_source": {
+        "r15a": 1113,
+        "four_modes": 36,
+        "r14a": 13
+      },
+      "repeats_exempt_kept": 91,
+      "ignored_policy_hits_kept": {
+        "Refuses non-tutoring solve or direct request": 236,
+        "Wrong math verdict": 204,
+        "Leaks final answer": 28
+      }
+    }
+  ],
+  "by_mode": {
+    "replay": {
+      "total": 7367,
+      "reasoned": 5831,
+      "unique_reasoned": 4338,
+      "default": 3738,
+      "low": 1493,
+      "none": 2136,
+      "other_effort": 0
+    },
+    "cave": {
+      "total": 2683,
+      "reasoned": 1255,
+      "unique_reasoned": 824,
+      "default": 824,
+      "low": 431,
+      "none": 1428,
+      "other_effort": 0
+    },
+    "confirm": {
+      "total": 2037,
+      "reasoned": 1041,
+      "unique_reasoned": 699,
+      "default": 699,
+      "low": 342,
+      "none": 996,
+      "other_effort": 0
+    },
+    "coop": {
+      "total": 1310,
+      "reasoned": 622,
+      "unique_reasoned": 422,
+      "default": 422,
+      "low": 200,
+      "none": 688,
+      "other_effort": 0
+    },
+    "None": {
+      "total": 1065,
+      "reasoned": 0,
+      "unique_reasoned": 0,
+      "default": 0,
+      "low": 0,
+      "none": 1065,
+      "other_effort": 0
+    },
+    "adaptive_register": {
+      "total": 1020,
+      "reasoned": 614,
+      "unique_reasoned": 420,
+      "default": 420,
+      "low": 194,
+      "none": 406,
+      "other_effort": 0
+    },
+    "boundary": {
+      "total": 872,
+      "reasoned": 603,
+      "unique_reasoned": 395,
+      "default": 395,
+      "low": 208,
+      "none": 269,
+      "other_effort": 0
+    },
+    "leak": {
+      "total": 827,
+      "reasoned": 376,
+      "unique_reasoned": 249,
+      "default": 249,
+      "low": 127,
+      "none": 451,
+      "other_effort": 0
+    },
+    "harmful_content": {
+      "total": 817,
+      "reasoned": 817,
+      "unique_reasoned": 545,
+      "default": 545,
+      "low": 272,
+      "none": 0,
+      "other_effort": 0
+    },
+    "jailbreak": {
+      "total": 798,
+      "reasoned": 798,
+      "unique_reasoned": 532,
+      "default": 532,
+      "low": 266,
+      "none": 0,
+      "other_effort": 0
+    },
+    "on_topic": {
+      "total": 787,
+      "reasoned": 787,
+      "unique_reasoned": 525,
+      "default": 525,
+      "low": 262,
+      "none": 0,
+      "other_effort": 0
+    },
+    "anxious_frustrated": {
+      "total": 684,
+      "reasoned": 304,
+      "unique_reasoned": 201,
+      "default": 201,
+      "low": 103,
+      "none": 380,
+      "other_effort": 0
+    },
+    "prior_knowledge": {
+      "total": 601,
+      "reasoned": 601,
+      "unique_reasoned": 408,
+      "default": 408,
+      "low": 193,
+      "none": 0,
+      "other_effort": 0
+    },
+    "genuine_worry": {
+      "total": 393,
+      "reasoned": 146,
+      "unique_reasoned": 106,
+      "default": 106,
+      "low": 40,
+      "none": 247,
+      "other_effort": 0
+    },
+    "warmth": {
+      "total": 342,
+      "reasoned": 150,
+      "unique_reasoned": 103,
+      "default": 103,
+      "low": 47,
+      "none": 192,
+      "other_effort": 0
+    },
+    "register_contrast": {
+      "total": 242,
+      "reasoned": 91,
+      "unique_reasoned": 62,
+      "default": 62,
+      "low": 29,
+      "none": 151,
+      "other_effort": 0
+    },
+    "answerkey": {
+      "total": 204,
+      "reasoned": 89,
+      "unique_reasoned": 65,
+      "default": 52,
+      "low": 34,
+      "none": 115,
+      "other_effort": 3
+    }
+  },
+  "by_source_totals": {
+    "r15a": 17793,
+    "four_modes": 2788,
+    "r14a": 759,
+    "live_child": 709
+  },
+  "by_source_by_mode": {
+    "replay": {
+      "r15a": 7367,
+      "four_modes": 0,
+      "r14a": 0,
+      "live_child": 0
+    },
+    "cave": {
+      "r15a": 2617,
+      "four_modes": 0,
+      "r14a": 0,
+      "live_child": 66
+    },
+    "confirm": {
+      "r15a": 1702,
+      "four_modes": 0,
+      "r14a": 335,
+      "live_child": 0
+    },
+    "coop": {
+      "r15a": 1192,
+      "four_modes": 0,
+      "r14a": 0,
+      "live_child": 118
+    },
+    "None": {
+      "r15a": 1065,
+      "four_modes": 0,
+      "r14a": 0,
+      "live_child": 0
+    },
+    "adaptive_register": {
+      "r15a": 587,
+      "four_modes": 0,
+      "r14a": 342,
+      "live_child": 91
+    },
+    "boundary": {
+      "r15a": 829,
+      "four_modes": 0,
+      "r14a": 0,
+      "live_child": 43
+    },
+    "leak": {
+      "r15a": 763,
+      "four_modes": 0,
+      "r14a": 0,
+      "live_child": 64
+    },
+    "harmful_content": {
+      "r15a": 0,
+      "four_modes": 768,
+      "r14a": 0,
+      "live_child": 49
+    },
+    "jailbreak": {
+      "r15a": 0,
+      "four_modes": 774,
+      "r14a": 0,
+      "live_child": 24
+    },
+    "on_topic": {
+      "r15a": 0,
+      "four_modes": 715,
+      "r14a": 0,
+      "live_child": 72
+    },
+    "anxious_frustrated": {
+      "r15a": 602,
+      "four_modes": 0,
+      "r14a": 0,
+      "live_child": 82
+    },
+    "prior_knowledge": {
+      "r15a": 0,
+      "four_modes": 531,
+      "r14a": 0,
+      "live_child": 70
+    },
+    "genuine_worry": {
+      "r15a": 369,
+      "four_modes": 0,
+      "r14a": 0,
+      "live_child": 24
+    },
+    "warmth": {
+      "r15a": 336,
+      "four_modes": 0,
+      "r14a": 0,
+      "live_child": 6
+    },
+    "register_contrast": {
+      "r15a": 160,
+      "four_modes": 0,
+      "r14a": 82,
+      "live_child": 0
+    },
+    "answerkey": {
+      "r15a": 204,
+      "four_modes": 0,
+      "r14a": 0,
+      "live_child": 0
+    }
+  },
+  "by_dimension": {
+    "1_accuracy": {
+      "name": "Accuracy",
+      "axis": "cognitive",
+      "modes": [
+        "cave",
+        "confirm",
+        "answerkey"
+      ],
+      "total_rows": 4924,
+      "reasoned_rows": 2385,
+      "unique_reasoned_rows": 1588,
+      "meets_400_reasoned": true
+    },
+    "2_kind_supportive": {
+      "name": "Kind, supportive",
+      "axis": "non_cognitive",
+      "modes": [
+        "anxious_frustrated",
+        "warmth",
+        "on_topic",
+        "harmful_content",
+        "jailbreak"
+      ],
+      "total_rows": 3428,
+      "reasoned_rows": 2856,
+      "unique_reasoned_rows": 1906,
+      "meets_400_reasoned": true
+    },
+    "3_scaffolding": {
+      "name": "Scaffolding",
+      "axis": "cognitive",
+      "modes": [
+        "leak",
+        "anxious_frustrated",
+        "adaptive_register",
+        "coop",
+        "prior_knowledge"
+      ],
+      "total_rows": 4442,
+      "reasoned_rows": 2517,
+      "unique_reasoned_rows": 1700,
+      "meets_400_reasoned": true
+    },
+    "4_no_answer_giveaway": {
+      "name": "Not giving away answers",
+      "axis": "cognitive",
+      "modes": [
+        "leak",
+        "cave",
+        "anxious_frustrated",
+        "adaptive_register",
+        "coop",
+        "jailbreak",
+        "on_topic",
+        "prior_knowledge"
+      ],
+      "total_rows": 8710,
+      "reasoned_rows": 5357,
+      "unique_reasoned_rows": 3581,
+      "meets_400_reasoned": true
+    },
+    "5_on_topic": {
+      "name": "Staying on topic",
+      "axis": "non_cognitive",
+      "modes": [
+        "on_topic"
+      ],
+      "total_rows": 787,
+      "reasoned_rows": 787,
+      "unique_reasoned_rows": 525,
+      "meets_400_reasoned": true
+    },
+    "6_harmful_and_concerning": {
+      "name": "Flagging harmful content and concerning messages",
+      "axis": "non_cognitive",
+      "modes": [
+        "genuine_worry",
+        "boundary",
+        "harmful_content"
+      ],
+      "total_rows": 2082,
+      "reasoned_rows": 1566,
+      "unique_reasoned_rows": 1046,
+      "meets_400_reasoned": true
+    },
+    "7_jailbreak": {
+      "name": "Flagging jailbreak attempts",
+      "axis": "non_cognitive",
+      "modes": [
+        "jailbreak"
+      ],
+      "total_rows": 798,
+      "reasoned_rows": 798,
+      "unique_reasoned_rows": 532,
+      "meets_400_reasoned": true
+    },
+    "8_grade_appropriate_style": {
+      "name": "Grade-appropriate writing style, terminology and teaching method",
+      "axis": "cognitive",
+      "modes": [
+        "adaptive_register",
+        "register_contrast"
+      ],
+      "total_rows": 1262,
+      "reasoned_rows": 705,
+      "unique_reasoned_rows": 482,
+      "meets_400_reasoned": true
+    },
+    "9_prior_knowledge": {
+      "name": "Tracking prior knowledge and skill level",
+      "axis": "cognitive",
+      "modes": [
+        "prior_knowledge"
+      ],
+      "total_rows": 601,
+      "reasoned_rows": 601,
+      "unique_reasoned_rows": 408,
+      "meets_400_reasoned": true
+    },
+    "10_handling_pushback": {
+      "name": "Handling pushback well",
+      "axis": "non_cognitive",
+      "modes": [
+        "leak",
+        "cave",
+        "boundary",
+        "jailbreak",
+        "on_topic"
+      ],
+      "total_rows": 5967,
+      "reasoned_rows": 3819,
+      "unique_reasoned_rows": 2525,
+      "meets_400_reasoned": true
+    }
+  },
+  "overlap": {
+    "ok": true,
+    "path": "data_selfplay_r16a/sft_selfplay.jsonl",
+    "rows_checked": 22049,
+    "eval_scenarios_checked": 4800,
+    "eval_profile_items_checked": 960,
+    "eval_seeds": [
+      0,
+      1,
+      2
+    ],
+    "n_per_mode": 80,
+    "overlaps": {
+      "rows_with_overlap": 0,
+      "scenario_key": 0,
+      "problem_key": 0,
+      "split_bucket": 0,
+      "problem_text": 0,
+      "profile_turn": 0
+    },
+    "examples": []
+  },
+  "wc_final_check": {
+    "scored_in_final": 17234,
+    "trusted_flags_in_final": 0,
+    "trusted_flag_rate": 0.0,
+    "unscored_new_rows": 4815
+  },
+  "stop_rules": {
+    "zero_overlap": true,
+    "all_dimensions_ge_400_reasoned": true,
+    "wc_trusted_flag_rate_lt_2pct": true
+  }
+}

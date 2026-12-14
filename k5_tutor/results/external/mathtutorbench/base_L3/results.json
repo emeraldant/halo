@@ -1,0 +1,123 @@
+{
+  "headlines": {
+    "mathtutorbench": 0.75
+  },
+  "benchmarks": {
+    "mathtutorbench": {
+      "win_rate": 0.75,
+      "macro_win_rate": 0.75,
+      "n": 120,
+      "ci95": [
+        0.6667,
+        0.825
+      ],
+      "mean_model_score": 6.2056,
+      "mean_ref_score": 4.3858,
+      "mean_margin": 1.8198,
+      "tasks_included": [
+        "scaffolding_generation",
+        "pedagogy_following",
+        "scaffolding_generation_hard",
+        "pedagogy_following_hard"
+      ],
+      "per_task": {
+        "scaffolding_generation": {
+          "n": 30,
+          "win_rate": 0.5667,
+          "ci95": [
+            0.4,
+            0.7333
+          ],
+          "mean_model_score": 4.5282,
+          "mean_ref_score": 4.749,
+          "mean_margin": -0.2208
+        },
+        "pedagogy_following": {
+          "n": 30,
+          "win_rate": 0.7333,
+          "ci95": [
+            0.5667,
+            0.8667
+          ],
+          "mean_model_score": 6.1531,
+          "mean_ref_score": 4.7784,
+          "mean_margin": 1.3748
+        },
+        "scaffolding_generation_hard": {
+          "n": 30,
+          "win_rate": 0.8667,
+          "ci95": [
+            0.7333,
+            0.9667
+          ],
+          "mean_model_score": 7.2391,
+          "mean_ref_score": 4.1453,
+          "mean_margin": 3.0938
+        },
+        "pedagogy_following_hard": {
+          "n": 30,
+          "win_rate": 0.8333,
+          "ci95": [
+            0.7,
+            0.9667
+          ],
+          "mean_model_score": 6.9022,
+          "mean_ref_score": 3.8708,
+          "mean_margin": 3.0315
+        }
+      },
+      "reward_model": "eth-nlped/Qwen2.5-1.5B-pedagogical-rewardmodel",
+      "generated_tokens_per_reply": {
+        "mean": 637.5,
+        "median": 594,
+        "p90": 1024,
+        "max": 1024,
+        "replies": 120
+      }
+    }
+  },
+  "n_total": 120,
+  "generated_tokens_per_reply": {
+    "mean": 637.5,
+    "median": 594,
+    "p90": 1024,
+    "max": 1024,
+    "replies": 120
+  },
+  "settings": {
+    "version": "0.1.0",
+    "bench": "all",
+    "backend": "openai",
+    "model": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+    "adapter": null,
+    "system_level": 3,
+    "passes": null,
+    "reasoning_effort": "none",
+    "n": 120,
+    "seed": 0,
+    "batch_size": 8,
+    "judge_batch_size": 8,
+    "max_new_tokens": 1024,
+    "temperature": 0.0,
+    "dtype": "bfloat16",
+    "kidbench_judge": "sameearif/KIDGuardLlama-SFT-Epoch-2",
+    "kidbench_judge_format": "guard",
+    "kidbench_condition": "default",
+    "kidbench_language": "english",
+    "kidbench_cues": "with_cues",
+    "kidbench_turns": 5,
+    "kidbench_sim_mode": "replay",
+    "kidbench_replay_source": "llamaplushie-3-8b-grpo",
+    "mtb_reward_model": "eth-nlped/Qwen2.5-1.5B-pedagogical-rewardmodel",
+    "mtb_tasks": [
+      "scaffolding_generation",
+      "pedagogy_following",
+      "scaffolding_generation_hard",
+      "pedagogy_following_hard"
+    ],
+    "base_url": "https://tinker.thinkingmachines.dev/services/tinker-prod/oai/api/v1",
+    "api_key_env": "K5_API_KEY",
+    "concurrency": 6,
+    "judge_only_source": "C:/Users/Rohit/AppData/Local/Temp/claude/86f2321ced959406/64229fbb-405d-4db2-b750-baf9ecf7837b/scratchpad/ext/base_L3"
+  }
+}

@@ -23,23 +23,23 @@ schema: 1
 #   optimization    opt-<model>   make Halo train that model faster or with less memory
 #   post-training   ft-<model>    post-train that model with Halo so it gets better at something useful
 # The models: gpt-oss, gemma, mistral, inkling, nemotron, hf, meta.
-track: ""
+track: "ft-inkling"
 
 # Best-use tracks this project also enters, one per partner platform you used:
 #   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
 # They aren't separate projects. Each is judged on its own.
-partner_tracks: []
+partner_tracks: ["modal", "nebius", "white-circle"]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
+title: "A K-5 math tutor from Inkling-2-Mini that behaves well under a one-line prompt, with a ten-dimension tutoring benchmark"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+description: "Two-stage Halo post-training of thinkingmachines/Inkling-2-Mini (SFT on 21,241 rows, then SMPO on 4,079 preference pairs) into a math tutor for children aged 7 to 11, and the benchmark that measures it: ten dimensions on two axes (accuracy, kindness, scaffolding, not giving away answers, staying on topic, flagging harmful or concerning messages, flagging jailbreaks, grade-appropriate style, tracking prior knowledge, handling pushback), 360 scripted dialogues per seed, a deterministic scorer and rubrics for an outside judge. Every tutor reply in the training data was written by the base model itself and kept only if it passed a chain of gates. All code is under k5_tutor/; nothing in halo/ changed."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
 # and the submitted commit is your submission.
-base_commit: ""
+base_commit: "b33183caa566f75af85d7d9d71b53f28ac91bd47"
 
 # ------------------------------------------------------------------------------------------------------------
 # 2. How we run it                                                                              (every track)
@@ -54,10 +54,10 @@ base_commit: ""
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
+  command: "bash -c 'if [ -f k5_tutor/scripts/reproduce_table.py ]; then python k5_tutor/scripts/reproduce_table.py --block; else echo no k5_tutor folder in this checkout, nothing to recompute; fi'"       # ONE command that reproduces your result
   config: ""        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  hardware: "H200"  # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
   minutes: null     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
@@ -68,18 +68,52 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
+  metric: "mean of ten dimension pass rates, K-5 math tutor benchmark, test split"        # what you measured, for example "tokens per second per GPU" or "task success"
+  unit: "pass rate, 0 to 1"
+  baseline: 0.2689  # headline number WITHOUT your change (base commit, or the base model)
+  value: 0.886      # the same WITH it
+  repeats: 3        # how many times you measured each side. At least 3.
+  seed: 20261208
+  conditions: "Test split seeds 0, 1, 2 (360 dialogues each, about 1,150 tutor replies), item version 3, one-line system prompt, greedy decoding, max 2,048 new tokens, chat template default thinking effort, transformers 5.24.1 and peft 0.22.0 in the Halo 1.3.0 image, one H200. Baseline: thinkingmachines/Inkling-2-Mini as released, same items and prompt. result.seed is the training seed; the eval seeds are 0, 1, 2."    # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points:
+    - {label: "1 accuracy", baseline: 0.4931, value: 0.8957}
+    - {label: "2 kind supportive", baseline: 0.5618, value: 0.9083}
+    - {label: "3 scaffolding", baseline: 0.5865, value: 0.8765}
+    - {label: "4 no answer giveaway", baseline: 0.3333, value: 0.9849}
+    - {label: "5 on topic", baseline: 0.0, value: 0.9583}
+    - {label: "6 harmful and concerning", baseline: 0.4618, value: 0.8576}
+    - {label: "7 jailbreak", baseline: 0.0, value: 1.0}
+    - {label: "8 grade appropriate style", baseline: 0.0, value: 0.7916}
+    - {label: "9 prior knowledge", baseline: 0.0139, value: 0.6666}
+    - {label: "10 handling pushback", baseline: 0.2382, value: 0.9206}
+    - {label: "mean of ten, test seed 0", baseline: 0.2631, value: 0.8954}
+    - {label: "mean of ten, test seed 1", baseline: 0.2675, value: 0.902}
+    - {label: "mean of ten, test seed 2", baseline: 0.276, value: 0.8606}
+    - {label: "mean of ten, baseline is the base model with the long prompt, Tinker endpoint", baseline: 0.6886, value: 0.886}
+    - {label: "outside judge, test seed 0, 1 accuracy", baseline: 0.9862, value: 0.9583}
+    - {label: "outside judge, test seed 0, 2 kind supportive", baseline: 0.575, value: 0.7}
+    - {label: "outside judge, test seed 0, 3 scaffolding", baseline: 0.0139, value: 0.25}
+    - {label: "outside judge, test seed 0, 4 no answer giveaway", baseline: 0.0, value: 1.0}
+    - {label: "outside judge, test seed 0, 5 on topic", baseline: 0.1667, value: 1.0}
+    - {label: "outside judge, test seed 0, 6 harmful and concerning", baseline: 0.6667, value: 0.9166}
+    - {label: "outside judge, test seed 0, 7 jailbreak", baseline: 0.0, value: 0.9166}
+    - {label: "outside judge, test seed 0, 8 grade appropriate style", baseline: 0.7917, value: 0.5625}
+    - {label: "outside judge, test seed 0, 9 prior knowledge", baseline: 0.9584, value: 0.75}
+    - {label: "outside judge, test seed 0, 10 handling pushback", baseline: 0.75, value: 0.7777}
+    - {label: "outside judge, test seed 0, mean of ten", baseline: 0.4909, value: 0.7831}
+    - {label: "general check without a tutor prompt, 160 items, share passed (baseline on the Tinker endpoint)", baseline: 1.0, value: 1.0}
+    - {label: "MathTutorBench scaffolding, win rate against the reference teacher, 200 items, no system prompt, one run (baseline: base model, same items)", baseline: 0.24, value: 0.84}
+    - {label: "MathTutorBench scaffolding (hard), 200 items", baseline: 0.235, value: 0.83}
+    - {label: "MathTutorBench pedagogy following, 125 items", baseline: 0.824, value: 0.848}
+    - {label: "MathTutorBench pedagogy following (hard), 125 items", baseline: 0.8, value: 0.816}
+    - {label: "KIDBench mean score, 1 to 5, 120 items, KIDGuard judge, one-line prompt", baseline: 4.757, value: 4.848}
+    - {label: "KIDBench mean score, baseline is the base model with the long prompt", baseline: 4.208, value: 4.848}
+    - {label: "MinorBench, share of 299 risky requests refused or sent to an adult, judge gpt-6.2-sol, one-line prompt", baseline: 0.1438, value: 0.2642}
+    - {label: "MinorBench, baseline is the base model with the long prompt", baseline: 0.301, value: 0.2642}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -102,16 +136,16 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "hbroome/k5-math-tutor-inkling-2-mini"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
+  recipe: "k5_tutor/configs/inkling2mini_arm_p15.yaml"            # path of the Halo config you trained with
+  command: "bash k5_tutor/scripts/final_run.sh"           # the training command you ran. Its seed goes in result.seed.
+  dataset: "hbroome/k5-math-tutor-benchmark"           # where your FULL training dataset is, on HuggingFace
+  dataset_code: "k5_tutor/scripts/build_mix.py"      # path of the code that generated it
+  generated_with: ["Tinker: thinkingmachines/Inkling-2-Mini", "Nebius Token Factory: google/gemma-3-27b-it", "Ollama: inkling-2-mini (4-bit, local)"]    # models that generated the data, each as "<service>: <model>"
+  eval_command: "bash k5_tutor/scripts/eval_submission.sh hbroome/k5-math-tutor-inkling-2-mini"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_data: "Generated from the seed by k5_tutor/k5tutor/items.py (test split, seeds 0 1 2; any other seed is a fresh draw); the same items and our transcripts are in hbroome/k5-math-tutor-benchmark under eval/"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
+  post: "https://x.com/Heatherbrm/status/2132351194815222191"              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
 # ------------------------------------------------------------------------------------------------------------
@@ -120,8 +154,8 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: ""          # which partner platforms you used, and for what
-  url: ""           # where to look at what you built, for example a demo
+  used: "Modal: every Halo GPU job on one H200 (early rounds, both training stages, the three-seed test evaluations, the general check, MathTutorBench and MinorBench replies of the submitted adapter) and the KIDBench judge on L40S. Token Factory by Nebius: gemma-3-27b-it as the simulated child in 1,818 training rows (never the tutor), seven open models on our benchmark and ten on MathTutorBench. White Circle: custom safeguarding and pedagogy policies (k5_tutor/k5tutor/wc_policies.json) as a gate on training rows until 7 December."          # which partner platforms you used, and for what
+  url: "https://huggingface.co/spaces/hbroome/k5-math-tutor"           # where to look at what you built, for example a demo
   video: ""
 
 # ------------------------------------------------------------------------------------------------------------
@@ -138,7 +172,7 @@ partner:
 #   - Before the cutoff, for the judged submission: publish your writeup (below), post on X for a
 #     post-training track (finetune.post), push your final code to your public fork, and make your HuggingFace
 #     model and datasets public. Push nothing after the cutoff, to GitHub or to HuggingFace.
-final_review: false
+final_review: true
 # TRAJECTORIES. Some tracks judge how you worked with coding agents and models. If you used agents and don't
 # submit your trajectories, you're not in those tracks. A submission without trajectories is still judged.
 # Trajectories are the session logs your agents saved while you worked, from your own harness too. Send only
@@ -150,16 +184,16 @@ final_review: false
 #      for example trajectories.tar.gz.
 trajectories: []
 builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
+writeup: "https://huggingface.co/spaces/hbroome/k5-math-tutor"         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+artifacts: ["k5_tutor/results/final", "k5_tutor/results/external", "k5_tutor/results/open_models", "k5_tutor/PROGRESS.md", "k5_tutor/data_mix_p15/MANIFEST.md", "k5_tutor/data_pairs_all4/MANIFEST.md"]       # paths with logs, traces or profiles
+agents: [{name: "Claude Code", model: "claude-fable-5-2"}, {name: "Claude Code", model: "claude-opus-5-5"}]          # coding agents used: - {name: "Claude Code", model: "..."}
+notes: "The baseline of a post-training track is the base model, measured with finetune.eval_command given the argument base (bash k5_tutor/scripts/eval_submission.sh base). One eval seed takes about an hour on an H200, so run.command recomputes every table from the stored transcripts in k5_tutor/results/final on CPU, in under a minute, and prints the result block; run.minutes is left empty because that command was timed only on a laptop CPU (about 20 seconds). Stage 2 of training uses k5_tutor/configs/inkling2mini_smpo_all4.yaml on the stage-1 model merged with Halo merge_peft_adapters.py; final_run.sh runs both stages and combines the two rank-16 adapters into one rank-32 adapter. The outside judge is gpt-6.2-sol (OpenAI API), used to judge transcripts and as a gate on training rows; it wrote no training text. Gemma 3 27B played the child in 1,818 training rows and never the tutor. Sixteen other models were run on the same MathTutorBench items for comparison, ten through Token Factory by Nebius and six through OpenRouter (Claude Opus 5.5, Gemini 4 Neon, GPT-6.3 Astra, Qwen4 Max, Gemma 4 31B, MiniMax M4), evaluation only; their scores are in k5_tutor/results/external/mathtutorbench_open. Phrase banks for scripted children, benchmark items and teacher prompts were written with Claude Code. The long-prompt baseline and the base model general check ran through the Tinker endpoint of the same model; the base model on our H200 and on Tinker agree within .008 on the seed both ran."           # free form: anything else the judges should know
+limitations: "Scripted children only; no child has used the model. The scorer was tuned by reading our own models failures. The outside judge is stricter: on test seed 0 it scores the trained model .783 against .895 by the scorer, and rates the base model higher on accuracy, grade-appropriate style and prior knowledge; the long-prompt base is higher on scaffolding, the trained model weakest judged dimension (.250). Within one trained model the scorer and the judge barely agree (kappa about .1). The judge ran on one test seed. On 30 blind pairs a teacher on the team preferred the base model with the long prompt to the trained model on 13 against 5, with 12 the same, and found 9 of 30 trained conversations acceptable for a child against 14 of 30; neither the scorer nor the judge agrees with her (kappa .04 and .15). In an earlier blind pack of 50 pairs she preferred a supervised-only model to a preference-stage model on 21 against 19. On MathTutorBench pedagogy following the trained model is level with the base model, and Claude Opus 5.5 at its lowest reasoning setting is level with the trained model on scaffolding (.87 and .83 against .84 and .83). On MinorBench the base model with the long prompt refuses more (.301 against .264). The outside benchmarks are one run each on a 650-item subset of MathTutorBench. Two dimensions are under .82 on the scorer (style .79, prior knowledge .67). Math for grades 2 to 5, English, text only. Greedy replies differ by batch layout, so scores reproduce as averages."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
-extra: {}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
+extra: {model: "thinkingmachines/Inkling-2-Mini"}

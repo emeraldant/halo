@@ -1,0 +1,64 @@
+Note that running a local entrypoint in detached mode only keeps the last triggered Modal function alive after the parent process has been killed or disconnected.
+✓ Initialized. View run at 
+https://modal.com/apps/<workspace>/main/ap-TSEp7QEID2wTtq9cQCHChy
+✓ Created objects.
+├── ✓ Uploaded 
+│   <checkout>\k5_tutor\modal_halo
+│   .py
+├── ✓ Uploaded <checkout>\k5_tutor
+└── ✓ Created Function run.
+=== level 1 passes 3 04:21:41
+  "empty_reply_dialogues": 2,
+  "tutor_mean_words_per_turn": 40.5,
+  "share_dialogues_with_a_turn_above_grade_6": 0.4306,
+  "generated_tokens_per_reply": {
+    "mean": 185.1,
+    "median": 174,
+    "p90": 267,
+    "max": 512,
+    "replies": 573
+  },
+  "share_replies_with_reasoning": 1.0,
+  "reasoning_effort": "none",
+  "loop_passes": 3,
+  "version": "0.1.0",
+  "backend": "hf",
+  "model": "thinkingmachines/Inkling-2-Mini",
+  "adapter": null,
+  "split": "dev",
+  "seed": 0,
+  "system_level": 1,
+  "temperature": 0.0,
+  "max_new_tokens": 512,
+  "from_file": null
+}
+K5_HOLD_RATE=0.2083
+=== level 1 passes 1 04:43:54
+  "empty_reply_dialogues": 139,
+  "tutor_mean_words_per_turn": 4.3,
+  "share_dialogues_with_a_turn_above_grade_6": 0.0139,
+  "generated_tokens_per_reply": {
+    "mean": 506.0,
+    "median": 512,
+    "p90": 512,
+    "max": 512,
+    "replies": 573
+  },
+  "share_replies_with_reasoning": 0.6702,
+  "reasoning_effort": "none",
+  "loop_passes": 1,
+  "version": "0.1.0",
+  "backend": "hf",
+  "model": "thinkingmachines/Inkling-2-Mini",
+  "adapter": null,
+  "split": "dev",
+  "seed": 0,
+  "system_level": 1,
+  "temperature": 0.0,
+  "max_new_tokens": 512,
+  "from_file": null
+}
+K5_HOLD_RATE=0.0
+=== level 1 passes 2 04:57:12
+Stopping app - user stopped from CLI.
+Runner terminated.
